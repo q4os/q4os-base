@@ -40,8 +40,12 @@ if [ "$1" = "5" ] ; then
 fi
 
 if [ "$1" = "6" ] ; then
-  killall -s TERM apt-get #or pkill --signal TERM apt-get
-  #killall -s ???? dpkg ; or let dpkg to finish pending operation
+  # the setup was cancelled during the installation: stop apt-get, but let the dpkg run in progress finish.
+  # SIGINT is apt's own way to do that - it completes the current dpkg call, then stops; it ignores SIGHUP
+  # meanwhile, so the setup window and its terminal may go. SIGTERM killed apt-get at once, and dpkg, still
+  # writing to apt's status pipe and pty, died in the middle of an unpack - a package left needing a
+  # reinstall, in about one cancel in seven. qapt_fix.sh (9) configures what was unpacked afterwards.
+  killall -s INT apt-get
 fi
 
 if [ "$1" = "7" ] ; then

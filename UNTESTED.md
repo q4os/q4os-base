@@ -17,3 +17,15 @@ Install-test each item, then delete it; delete this file when it is empty.
   Konqueror for Flatpak "Show in Folder" in a Trinity session. Verified only by running the same command by hand in
   a 6.11 Trinity live session (portal OpenDirectory: no response before, Konqueror opens the folder after). Still to
   run: the built .deb + a fresh Trinity login, a real Flatpak app, Q4OS 5 / 7 and Quark TDE.
+- 2026-10-16 (a33): `appsetup2_helper.sh` 6 sends SIGINT instead of SIGTERM to apt-get when the setup is
+  cancelled. VERIFIED in an amd64 trixie VM with q4os-setup 4.10.0-a4 (branch a33-setup-dedup): Trinity
+  cancels during dpkg unpack - the window closed, dpkg kept running and apt finished its transaction in the
+  background (apt 3.0 completes the whole run on SIGINT, then prints "Operation was interrupted"), nothing
+  left to reinstall; with SIGTERM 9 of 58 such cancels left a package needing a reinstall.
+  Not verified: bookworm (apt 2.6), forky, Quark, i386 / arm64 / armhf, the built .deb.
+- 2026-10-16 (a33): `qapt_fix.sh` treats non-empty `dpkg --audit` output as inconsistent (its exit status is
+  0 whenever it ran) and reinstalls packages left half-installed or flagged reinstall-required. VERIFIED in
+  an amd64 trixie VM: dpkg and apt-get killed with SIGKILL during an unpack, three times - each time the
+  script reinstalled the package and ended with an empty audit, `apt-get check` ok, exit 0.
+  Not verified: the other suites and arches, a package whose archive is not in the apt cache any more.
+

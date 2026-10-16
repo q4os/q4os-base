@@ -15,11 +15,26 @@ check_pksys_fc ()
   if [ "$?" != "0" ] ; then
     local PBRK="1"
   fi
-  dpkg --audit
-  if [ "$?" != "0" ] ; then
+  # dpkg --audit exits 0 whenever it ran (only dpkg's check commands return 1), so it is its output that
+  # tells: packages unpacked but not configured, half-installed, needing a reinstall
+  local AUDIT="$( dpkg --audit 2>&1 )"
+  if [ -n "$AUDIT" ] ; then
+    echo "$AUDIT"
     local PBRK="1"
   fi
   return "$PBRK"
+}
+
+#----------------------------------------------------------------------------------------------
+# packages a killed dpkg left half-installed or flagged "reinstall required": neither
+# "dpkg --configure -a" nor "apt-get -f install" brings them back, a reinstall does
+reinstall_interrupted ()
+{
+  local REINST="$( dpkg-query -W -f='${db:Status-Abbrev}\t${binary:Package}\n' 2>/dev/null | awk -F'\t' 'substr($1,2,1)=="H" || substr($1,3,1)=="R" {print $2}' )"
+  if [ -n "$REINST" ] ; then
+    echo "Reinstalling interrupted packages:" $REINST
+    apt-get $APTG_OPT0 install --reinstall $REINST
+  fi
 }
 
 #----------------------------------------------------------------------------------------------
@@ -49,6 +64,7 @@ if [ "$?" = "0" ] ; then
 else
   echo "Package system inconsistent, recovering ..."
   dpkg $APTG_OPT1 --configure -a
+  reinstall_interrupted
   apt-get $APTG_OPT0 -f install
 fi
 
@@ -61,6 +77,7 @@ else
   echo "Package system still inconsistent, recovering ..."
   apt-get --assume-yes update
   dpkg $APTG_OPT1 --configure -a
+  reinstall_interrupted
   apt-get $APTG_OPT0 -f install
 fi
 

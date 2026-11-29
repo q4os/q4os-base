@@ -22,7 +22,10 @@ Install-test each item, then delete it; delete this file when it is empty.
   cancels during dpkg unpack - the window closed, dpkg kept running and apt finished its transaction in the
   background (apt 3.0 completes the whole run on SIGINT, then prints "Operation was interrupted"), nothing
   left to reinstall; with SIGTERM 9 of 58 such cancels left a package needing a reinstall.
-  Not verified: bookworm (apt 2.6), forky, Quark, i386 / arm64 / armhf, the built .deb.
+  2026-11-29 (a135): with q4os-setup from branch a33-setup-dedup, 3 Trinity + 3 Qt5 cancels during dpkg on Q4OS 6.11
+  (trixie) and the same on Q4OS 5.10 (bookworm, apt 2.6.2): no package left broken; apt 2.6 stops after the current
+  dpkg call (the package then not installed), apt 3.0 completes the run.
+  Not verified: forky, Quark, i386 / arm64 / armhf, the built .deb.
 - 2026-10-16 (a33): `qapt_fix.sh` treats non-empty `dpkg --audit` output as inconsistent (its exit status is
   0 whenever it ran) and reinstalls packages left half-installed or flagged reinstall-required. VERIFIED in
   an amd64 trixie VM: dpkg and apt-get killed with SIGKILL during an unpack, three times - each time the

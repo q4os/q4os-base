@@ -1,3 +1,15 @@
+q4os-base (4.31.21-a1) UNRELEASED; urgency=medium
+
+  * Setup cancelled during the installation: apt-get is stopped with SIGINT,
+    so the dpkg run in progress finishes - SIGTERM killed dpkg mid-unpack and
+    left a package needing a reinstall in about one cancel in seven.
+  * qapt_fix.sh sees an interrupted dpkg (dpkg --audit output, not its exit
+    status) and reinstalls packages left half-installed or reinstall-required.
+  * SDDM starts only after udev has loaded the device drivers (Plasma
+    autologin dropped to the greeter when the GPU driver bound late).
+
+ -- Q4OS Team <q4os@q4os.org>  Mon, 30 Nov 2026 11:00:00 +0100
+
 q4os-base (4.31.20-a1) UNRELEASED; urgency=medium
 
   * UEFI: a computer that loses its firmware boot entries (flat CMOS battery,

@@ -25,7 +25,10 @@ Install-test each item, then delete it; delete this file when it is empty.
   2026-11-29 (a135): with q4os-setup from branch a33-setup-dedup, 3 Trinity + 3 Qt5 cancels during dpkg on Q4OS 6.11
   (trixie) and the same on Q4OS 5.10 (bookworm, apt 2.6.2): no package left broken; apt 2.6 stops after the current
   dpkg call (the package then not installed), apt 3.0 completes the run.
-  Not verified: forky, Quark, i386 / arm64 / armhf, the built .deb.
+  2026-11-30 (a135, round 3): the built q4os-base 4.31.21-a1 .deb installed by apt as an upgrade on Q4OS 6.11 Trinity and
+  Plasma, Q4OS 7 forky, Quark 26.04 Plasma and Quark 22.04 / 24.04 (live, from q4os-base 4.19 / 4.27): installs cleanly,
+  the SDDM drop-in, helper 6 SIGINT and qapt_fix.sh in place; setup cancels on all of them left no package broken.
+  Not verified: i386 / arm64 / armhf.
 - 2026-10-16 (a33): `qapt_fix.sh` treats non-empty `dpkg --audit` output as inconsistent (its exit status is
   0 whenever it ran) and reinstalls packages left half-installed or flagged reinstall-required. VERIFIED in
   an amd64 trixie VM: dpkg and apt-get killed with SIGKILL during an unpack, three times - each time the

@@ -10,6 +10,10 @@ q4os-base (4.31.21-a1) UNRELEASED; urgency=medium
   * Trinity: Flatpak apps' "Show in Folder" opens the folder - the D-Bus/systemd
     activation environment also gets PATH, XDG_DATA_DIRS and XDG_CURRENT_DESKTOP,
     so xdg-desktop-portal finds Konqueror (forum 6384).
+  * German and Brazilian Portuguese translations updated from q4os-i18n
+    (volunteer reviews, de 42e32b5, pt_BR abf229a).
+  * Menu and desktop entry names: German, Portuguese and Brazilian Portuguese
+    updated from the volunteer revisions in q4os-i18n (de 5b3cb90, pt 880664e, pt_BR abf229a).
 
  -- Q4OS Team <q4os@q4os.org>  Mon, 30 Nov 2026 11:00:00 +0100
 

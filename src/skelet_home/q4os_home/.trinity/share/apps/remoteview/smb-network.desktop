@@ -1,6 +1,7 @@
 [Desktop Entry]
 Icon=network
 Name[es_AR]=Comparticiones de red
+Name[pt_BR]=Compartilhamentos de rede
 Name=Network Shares
 Name[af]=Samba Hulpbronne
 Name[ar]=مشاركات Samba
@@ -53,7 +54,6 @@ Name[nso]=Dikabagano tsa Samba
 Name[pa]=ਸਾਂਬਾ ਸਾਂਝ
 Name[pl]=Zasoby Samby
 Name[pt]=Partilhas de Samba
-Name[pt_BR]=Compartilhamentos do Samba
 Name[ro]=Partajări Samba
 Name[ru]=Ресурсы Samba
 Name[rw]=Imigabane Samba

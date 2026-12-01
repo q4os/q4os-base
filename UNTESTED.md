@@ -35,3 +35,7 @@ Install-test each item, then delete it; delete this file when it is empty.
   script reinstalled the package and ended with an empty audit, `apt-get check` ok, exit 0.
   Not verified: the other suites and arches, a package whose archive is not in the apt cache any more.
 
+
+- 2026-12-01: de and pt_BR catalogs copied from q4os-i18n (volunteer reviews: de 42e32b5, pt_BR abf229a). Test: under German and Brazilian Portuguese the window texts show the revised translations; msgfmt -c passed on both files.
+
+- 2026-12-01: menu entry names (Name[xx]/GenericName[xx]/Comment[xx] in .desktop files) from the q4os-shortcuts catalog of q4os-i18n. Test: under German / Brazilian Portuguese the menu shows the new names; desktop-file-validate shows no new errors.

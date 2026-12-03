@@ -12,11 +12,12 @@ Install-test each item, then delete it; delete this file when it is empty.
   Still not verified: an ESP shared with Windows or another Linux, an unsigned-grub install, real hardware,
   a real Q4OS 5 / Q4OS 7 / Quark 22.04 / 24.04 UEFI system.
 
-- unreleased (2026-11-30, a142, forum 6384): `/opt/trinity/env/90_dbus_update-activation-env.sh` also exports
+- 4.31.21-a1 (published 2026-12-03; a142, forum 6384): `/opt/trinity/env/90_dbus_update-activation-env.sh` also exports
   `PATH XDG_DATA_DIRS XDG_CURRENT_DESKTOP` to the D-Bus/systemd activation env, so xdg-desktop-portal finds
   Konqueror for Flatpak "Show in Folder" in a Trinity session. Verified only by running the same command by hand in
-  a 6.11 Trinity live session (portal OpenDirectory: no response before, Konqueror opens the folder after). Still to
-  run: the built .deb + a fresh Trinity login, a real Flatpak app, Q4OS 5 / 7 and Quark TDE.
+  a 6.11 Trinity live session (portal OpenDirectory: no response before, Konqueror opens the folder after). 2026-12-02
+  (a148): the built .deb + a fresh Trinity login on Q4OS 6: the portal opened a folder in Konqueror (the portal
+  was restarted by the test script). Still to run: a real Flatpak app, Q4OS 5 / 7 and Quark TDE.
 - 2026-10-16 (a33): `appsetup2_helper.sh` 6 sends SIGINT instead of SIGTERM to apt-get when the setup is
   cancelled. VERIFIED in an amd64 trixie VM with q4os-setup 4.10.0-a4 (branch a33-setup-dedup): Trinity
   cancels during dpkg unpack - the window closed, dpkg kept running and apt finished its transaction in the
@@ -28,6 +29,7 @@ Install-test each item, then delete it; delete this file when it is empty.
   2026-11-30 (a135, round 3): the built q4os-base 4.31.21-a1 .deb installed by apt as an upgrade on Q4OS 6.11 Trinity and
   Plasma, Q4OS 7 forky, Quark 26.04 Plasma and Quark 22.04 / 24.04 (live, from q4os-base 4.19 / 4.27): installs cleanly,
   the SDDM drop-in, helper 6 SIGINT and qapt_fix.sh in place; setup cancels on all of them left no package broken.
+  2026-12-02 (a148): cancels on Q4OS 6 Trinity and Plasma with the published .deb, audit clean.
   Not verified: i386 / arm64 / armhf.
 - 2026-10-16 (a33): `qapt_fix.sh` treats non-empty `dpkg --audit` output as inconsistent (its exit status is
   0 whenever it ran) and reinstalls packages left half-installed or flagged reinstall-required. VERIFIED in

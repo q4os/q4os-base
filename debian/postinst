@@ -409,6 +409,15 @@ case "$1" in
     sh /usr/share/apps/q4os_system/bin/efi_fallback_boot.sh
   fi
 
+  if is_greater_then_former "4.31.22-a1" ; then
+    if [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "unattended-upgrades" )" != "0" ] ; then
+      #the 4.31.1-a1 mark above skipped fresh installs (no former version), so systems installed since then still
+      #have it auto-installed; q4os-desktop drops it from Recommends, and the updater's autoremove would remove it
+      echo "Fixing packages installed status ..."
+      apt-mark manual unattended-upgrades 1>/dev/null 2>/dev/null
+    fi
+  fi
+
   set -e
   echo "[FX] Fixes end."
 #--------------- fixes end --------------------------------------

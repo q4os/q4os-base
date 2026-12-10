@@ -41,3 +41,15 @@ Install-test each item, then delete it; delete this file when it is empty.
 - 2026-12-01: de and pt_BR catalogs copied from q4os-i18n (volunteer reviews: de 42e32b5, pt_BR abf229a). Test: under German and Brazilian Portuguese the window texts show the revised translations; msgfmt -c passed on both files.
 
 - 2026-12-01: menu entry names (Name[xx]/GenericName[xx]/Comment[xx] in .desktop files) from the q4os-shortcuts catalog of q4os-i18n. Test: under German / Brazilian Portuguese the menu shows the new names; desktop-file-validate shows no new errors.
+
+## 4.31.22-a1 - unattended-upgrades marked manual on upgrade (2026-12-10)
+
+- postinst: under `is_greater_then_former "4.31.22-a1"`, `apt-mark manual unattended-upgrades` if it is installed. The
+  4.31.1-a1 mark skipped fresh installs, so systems installed since then (6.11, Q4OS 7, Quark 26.04 media) still have it
+  auto-installed (seen on a 6.11 install: `Auto-Installed: 1`, only q4os-desktop Recommends it).
+- **Publish together with q4os-desktop 91d447d** (6.11-deb13u2, deb12u7, deb14u7, rpi12u5, uqk3u6, uqk4u6, uqk5u7), or
+  before it - never q4os-desktop alone: the updater's `apt-get autoremove` would remove unattended-upgrades and with it
+  the user's automatic updates.
+- Built and diff-checked against 4.31.21-a1 (only the postinst block changes). Not run yet. Check (P1): a 6.11 install,
+  upgrade to both packages, then `apt-mark showmanual | grep unattended`, `apt-get -s autoremove` lists no
+  unattended-upgrades, the updater's settings still show automatic updates as before. A fresh install skips the block.

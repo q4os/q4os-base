@@ -53,3 +53,8 @@ Install-test each item, then delete it; delete this file when it is empty.
 - Built and diff-checked against 4.31.21-a1 (only the postinst block changes). Not run yet. Check (P1): a 6.11 install,
   upgrade to both packages, then `apt-mark showmanual | grep unattended`, `apt-get -s autoremove` lists no
   unattended-upgrades, the updater's settings still show automatic updates as before. A fresh install skips the block.
+- 2026-12-12 (a176): `ctrl-kmenu --bourbon` (Welcome "Switch start menu", profile restore) also writes
+  kickerrc General/Bourbon10=false, so "Bourbon" always gives Bourbon X (before, a user who had chosen Bourbon 10 in
+  Configure Panel > Menus got Bourbon 10 back). Built (deb12 sbuild) and diff-checked against 4.31.21-a1: ctrl-kmenu and
+  the postinst block only (26 PNGs re-encoded by the toolchain, pixel-identical). Tested in the a176 trixie VM, see
+  there; still to run with the other items above.

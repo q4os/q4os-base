@@ -4,6 +4,9 @@ q4os-base (4.31.22-a1) UNRELEASED; urgency=medium
     the 4.31.1-a1 mark skipped systems installed since then, and q4os-desktop
     no longer recommends it, so autoremove would have removed it. Publish
     together with q4os-desktop 6.11-deb13u2 (and its other editions).
+  * ctrl-kmenu --bourbon (Welcome "Switch start menu", profile restore) also
+    clears the Bourbon 10 opt-in (kickerrc Bourbon10), so "Bourbon" always
+    gives Bourbon X.
 
  -- Q4OS Team <q4os@q4os.org>  Thu, 10 Dec 2026 23:59:00 +0100
 

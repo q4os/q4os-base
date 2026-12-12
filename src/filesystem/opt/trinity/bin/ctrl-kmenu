@@ -21,6 +21,8 @@ fi
 if [ "$1" = "--bourbon" ] ; then
   kwriteconfig --file "kickerrc" --group "General" --key "LegacyKMenu" "false"
   kwriteconfig --file "kickerrc" --group "General" --key "BourbonMenu" "true"
+  #Bourbon here means Bourbon X: drop the Bourbon 10 opt-in (Configure Panel > Menus), else it would come back
+  kwriteconfig --file "kickerrc" --group "General" --key "Bourbon10" "false"
   kwriteconfig --file "kickerrc" --group "General" --key "KMenuHeight" ""
   kwriteconfig --file "kickerrc" --group "General" --key "KMenuWidth" ""
   kwriteconfig --file "kickerrc" --group "menus" --key "NumVisibleEntries" "7"

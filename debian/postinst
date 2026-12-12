@@ -416,6 +416,13 @@ case "$1" in
       echo "Fixing packages installed status ..."
       apt-mark manual unattended-upgrades 1>/dev/null 2>/dev/null
     fi
+    #q4os-desktop no longer recommends these firmware packages either; keep them where they are installed,
+    #the updater's autoremove would otherwise remove them without asking
+    for FWPK1 in firmware-cavium firmware-netronome firmware-marvell-prestera ; do
+      if [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "$FWPK1" )" != "0" ] ; then
+        apt-mark manual "$FWPK1" 1>/dev/null 2>/dev/null
+      fi
+    done
   fi
 
   set -e

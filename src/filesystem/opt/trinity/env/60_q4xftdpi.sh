@@ -51,6 +51,16 @@ EOF
 
 #todo: investigate and consider to set "Xft.dpi: a_value_of_q4dpi" in "~/.Xresources"
 
+#mouse cursor size: 24 px at 96 dpi, scaled with the dpi, unless the user set one (kcminputrc cursorSize, exported by starttde)
+#without it Xcursor takes dpi*16/72, 21 px at 96 dpi, which is the 18 px size of the Breeze cursors
+if [ -z "$XCURSOR_SIZE" ] && [ "$Q4DPI" -gt "0" ] 2>/dev/null ; then
+  XCURSOR_SIZE="$(( 24 * Q4DPI / 96 ))"
+  export XCURSOR_SIZE
+  xrdb -quiet -merge -nocpp <<EOF
+Xcursor.size: $XCURSOR_SIZE
+EOF
+fi
+
 if [ "$Q4DPI" = "96" ] ; then
   unset Q4DPI
 else

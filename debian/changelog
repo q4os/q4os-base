@@ -1,3 +1,10 @@
+q4os-base (4.31.22-a5) UNRELEASED; urgency=medium
+
+  * Trinity desktop: the "Control Panel" entry in the My Computer icon menu
+    opens again. kdesktop passed the icon path, which kcontrol rejected.
+
+ -- Q4OS Team <q4os@q4os.org>  Thu, 17 Dec 2026 22:31:33 +0100
+
 q4os-base (4.31.22-a4) UNRELEASED; urgency=medium
 
   * Trinity cursor size: keep a size the user set as Xcursor.size in

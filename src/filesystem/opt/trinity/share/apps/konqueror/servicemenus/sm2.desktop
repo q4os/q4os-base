@@ -18,4 +18,5 @@ Name[pt_BR]=Painel de controle
 Name[ru]=Панель управления
 Name=Control Panel
 Icon=kcontrol
-Exec=kcontrol
+# kdesktop appends the clicked icon path when Exec has no %f; kcontrol rejects any argument, so dash takes it as $0 (not sh: KRun rewrites a leading "sh -c")
+Exec=dash -c kcontrol %f

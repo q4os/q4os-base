@@ -339,6 +339,9 @@ case "$1" in
   fi
 
   if is_greater_then_former "4.30.1-a3" ; then
+    #Updates the 2011-CA-only shim in EFI/DebianBoot of Windows installer (loop) installs made before 2026-06-04; the
+    #4.31.20-a1 efi_fallback_boot.sh below copies from that dir. TODO: remove this block and fix_009_efi_chnld_signed.tgz
+    #(2.3 MB of the deb) in early 2028, within a clean sweep over q4os-base.
     FILEA="/var/lib/q4os/fixes/fix_009_efi_chnld_signed.tgz"
     FILEB="/boot/efi/EFI/DebianBoot/shimx64.efi"
     if [ -f "$FILEA" ] && [ -f "$FILEB" ] && [ "$(md5sum "$FILEB" | awk '{ print $1 }')" = "21c1cef8f2d2b69c6d2ef019f23a1a7a" ] ; then

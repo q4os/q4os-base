@@ -58,3 +58,5 @@ Install-test each item, then delete it; delete this file when it is empty.
   Configure Panel > Menus got Bourbon 10 back). Built (deb12 sbuild) and diff-checked against 4.31.21-a1: ctrl-kmenu and
   the postinst block only (26 PNGs re-encoded by the toolchain, pixel-identical). Tested in the a176 trixie VM, see
   there; still to run with the other items above.
+
+- 2026-12-22: Swedish added (volunteer, q4os-i18n PR #72). Checked: msgfmt -c, placeholders and tags, every string read. Not checked: a Swedish session on screen.

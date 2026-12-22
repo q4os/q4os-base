@@ -15,6 +15,7 @@ Name[pl]=Otwórz Terminal
 Name[pt]=Abrir Terminal
 Name[pt_BR]=Abrir Terminal
 Name[ru]=Открыть терминал
+Name[sv]=Öppna terminal
 Name=Open Terminal
 Icon=konsole
 Exec=konsole

@@ -16,6 +16,7 @@ Name[pl]=Użytkownicy i grupy
 Name[pt]=Utilizadores e grupos
 Name[pt_BR]=Usuários e grupos
 Name[ru]=Пользователи и группы
+Name[sv]=Användare och grupper
 Name=Users and groups
 #Path=
 StartupNotify=true

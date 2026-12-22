@@ -2,6 +2,7 @@
 Type=Directory
 Name[es_AR]=Inicio
 Name[nl]=Opstarten
+Name[sv]=Autostart
 Name=StartUp
 Name[af]=Outomatiese begin
 Name[ar]=بدء تشغيل تلقائي

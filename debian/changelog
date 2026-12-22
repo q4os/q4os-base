@@ -2,6 +2,8 @@ q4os-base (4.31.22-a6) UNRELEASED; urgency=medium
 
   * New Swedish translation (volunteer, q4os-i18n PR #72),
     menu entry names included.
+  * Menu entry names in Czech and Hebrew, the missing ones filled in the other
+    languages.
 
  -- Q4OS Team <q4os@q4os.org>  Tue, 22 Dec 2026 17:29:26 +0100
 

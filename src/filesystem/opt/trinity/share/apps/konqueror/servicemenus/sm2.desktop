@@ -6,17 +6,25 @@ X-TDE-Priority=TopLevel
 # X-TDE-MediaNotifierHide=true
 
 [Desktop Action configMyComp]
+Name[cs]=Ovládací panel
 Name[de]=Systemsteuerung
 Name[es]=Panel de Control
 Name[es_AR]=Panel de control
+Name[fr]=Panneau de configuration
+Name[he]=לוח הבקרה
 Name[hu]=Vezérlőpult
+Name[id]=Panel Kontrol
 Name[it]=Pannello di Controllo
+Name[ja]=コントロールパネル
 Name[nl]=Configuratiescherm
 Name[pl]=Panel Zarządzania
 Name[pt]=Painel de Controlo
 Name[pt_BR]=Painel de controle
 Name[ru]=Панель управления
 Name[sv]=Kontrollpanel
+Name[tr]=Denetim Masası
+Name[uk]=Панель керування
+Name[zh_CN]=控制面板
 Name=Control Panel
 Icon=kcontrol
 # kdesktop appends the clicked icon path when Exec has no %f; kcontrol rejects any argument, so dash takes it as $0 (not sh: KRun rewrites a leading "sh -c")

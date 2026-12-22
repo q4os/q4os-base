@@ -1,7 +1,9 @@
 [Desktop Entry]
 Type=Directory
 Name[es_AR]=Inicio
+Name[id]=Mulai Otomatis
 Name[nl]=Opstarten
+Name[pl]=Autostart
 Name[sv]=Autostart
 Name=StartUp
 Name[af]=Outomatiese begin

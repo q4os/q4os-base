@@ -1,16 +1,24 @@
 [Desktop Entry]
 Icon=computer
+Name[cs]=Systém
 Name[de]=System
 Name[es]=Sistema
 Name[es_AR]=Sistema
+Name[fr]=Système
+Name[he]=מערכת
 Name[hu]=Rendszer
+Name[id]=Sistem
 Name[it]=Sistema
+Name[ja]=システム
 Name[nl]=Systeem
 Name[pl]=System
 Name[pt]=Sistema
 Name[pt_BR]=Sistema
 Name[ru]=Система
 Name[sv]=System
+Name[tr]=Sistem
+Name[uk]=Система
+Name[zh_CN]=系统
 Name=System
 Open=false
 Type=Link

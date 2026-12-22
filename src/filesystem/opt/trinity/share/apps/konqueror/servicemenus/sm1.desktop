@@ -5,17 +5,25 @@ X-TDE-Priority=TopLevel
 X-TDE-MediaNotifierHide=true
 
 [Desktop Action konsolerun]
+Name[cs]=Otevřít terminál
 Name[de]=Terminal öffnen
 Name[es]=Abrir Terminal
 Name[es_AR]=Abrir terminal
+Name[fr]=Ouvrir un terminal
+Name[he]=פתיחת מסוף
 Name[hu]=Terminál megnyitása
+Name[id]=Buka Terminal
 Name[it]=Apri il terminale
+Name[ja]=端末を開く
 Name[nl]=Terminalvenster openen
 Name[pl]=Otwórz Terminal
 Name[pt]=Abrir Terminal
 Name[pt_BR]=Abrir Terminal
 Name[ru]=Открыть терминал
 Name[sv]=Öppna terminal
+Name[tr]=Terminal Aç
+Name[uk]=Відкрити термінал
+Name[zh_CN]=打开终端
 Name=Open Terminal
 Icon=konsole
 Exec=konsole

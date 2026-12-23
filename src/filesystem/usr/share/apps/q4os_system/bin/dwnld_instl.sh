@@ -214,8 +214,8 @@ fi
 echo "File name: $SETUP_FNAME"
 echo "File size: $SETUP_FSIZE"
 
-# todo: better checking: $SETUP_FSIZE > 1000 bytes"
-if [ -z "$SETUP_FNAME" ] || [ -z "$SETUP_FSIZE" ] ; then
+#the size must be a number over 1000 bytes: an error page or "unspecified" is not an installer
+if [ -z "$SETUP_FNAME" ] || ! [ "$SETUP_FSIZE" -gt "1000" ] 2>/dev/null ; then
  download_error "[E:] File inaccessible .. FAILED !" "10"
 fi
 

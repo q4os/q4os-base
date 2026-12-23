@@ -14,6 +14,8 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
   * q4hw-info --qemuguest detects virtual machines that use the host CPU.
   * Q4OS installer files (.qsi, .esh) have an installer icon, not the one of
     ZIP archives.
+  * The installer download refuses files with no known size or up to 1000
+    bytes.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

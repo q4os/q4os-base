@@ -46,7 +46,11 @@ if [ "$( id -u )" != "0" ] ; then
 fi
 
 echo "Waiting for package system to be released .."
-dash /usr/share/apps/q4os_system/bin/qapt_wsr.sh #waiting for apt safe ready
+if ! dash /usr/share/apps/q4os_system/bin/qapt_wsr.sh ; then #waiting for apt safe ready
+  #only with QAPT_WAIT_MAX set
+  echo "Package system busy, repeat a bit later .."
+  exit 10
+fi
 echo "Done."
 
 check-apt-busy

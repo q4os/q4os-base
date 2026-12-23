@@ -1,3 +1,11 @@
+q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
+
+  * The weekly package check gives up when apt stays busy for 60 seconds. It
+    waited without a limit, and an upgrade that restarts anacron waited for
+    it, for ever.
+
+ -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
+
 q4os-base (4.31.22-a8) UNRELEASED; urgency=medium
 
   * Security, computers with more than one user account: the tools no longer

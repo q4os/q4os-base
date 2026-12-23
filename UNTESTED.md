@@ -88,3 +88,5 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
   Tested in VMs on Q4OS 6: a hard reset in the middle of an unpack on Plasma (repaired at start), a healthy start on both desktops (skipped), a new
   account on Trinity, Alt+Shift with us,cz on both, the sudo rule with a finished and an unfinished first login. Not tested: a repair without network
   (the package comes from apt's cache or the next run), a new account on Plasma, Quark, Q4OS 5, a full install with an interrupted first login.
+
+- 2026-12-23 (a224, TODO 197): Korean without a chosen variant gets `kr104` (`kblayout_mod.sh`). Tested on trixie Plasma Wayland (right Alt switches to Hangul), console keymap compiles. Not tested: Korean Trinity (`kr(kr104),us` in kxkbrc), a Korean installation from the ISO, Chinese.

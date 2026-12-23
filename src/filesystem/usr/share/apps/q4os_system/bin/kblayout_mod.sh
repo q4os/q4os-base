@@ -81,6 +81,12 @@ else
   KB_READ_VARIANT=""
 fi
 
+#Korean without a chosen variant: "kr104" makes the right Alt the Hangul key of 104-key keyboards, plain "kr" leaves
+#them without one; the separate Hangul key of Korean keyboards works in both
+if [ "$KB_READ_LAYOUT" = "kr" ] && [ -z "$KB_READ_VARIANT" ] ; then
+  KB_READ_VARIANT="kr104"
+fi
+
 echo "Read [system]:"
 echo " read_layout:  $KB_READ_LAYOUT"
 echo " read_variant: $KB_READ_VARIANT"

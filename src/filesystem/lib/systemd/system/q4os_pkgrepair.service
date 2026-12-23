@@ -1,0 +1,18 @@
+[Unit]
+Description=Q4OS repair of an interrupted package update
+ConditionPathExists=!/etc/q4oslivemedia
+After=network-online.target
+
+[Service]
+#a killed dpkg (power cut, forced power off) leaves its journal behind, or a package in an unfinished state; otherwise
+#nothing is done
+ExecCondition=/bin/sh -c '[ -n "$$(ls /var/lib/dpkg/updates)" ] || grep -qE "^Status: [a-z]+ (reinstreq|ok (half-|unpacked|triggers-))" /var/lib/dpkg/status'
+#not oneshot: the login screen does not wait for it
+Type=simple
+Environment=QAPT_WAIT_MAX=600
+ExecStart=/bin/dash /usr/share/apps/q4os_system/bin/qapt_fix.sh --noninteractive
+#at shutdown let dpkg finish instead of interrupting it again
+KillSignal=SIGCONT
+TimeoutStopSec=300
+
+#enabled by the link in multi-user.target.wants, on new installs and upgrades alike

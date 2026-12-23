@@ -1,6 +1,6 @@
 #!/bin/sh
 
-#based on $LANG, set country and language for TDE
+#based on $LANG and the regional formats (LC_TIME), set country and language for TDE
 
 echo "Starting to configure language for Trinity desktop"
 echo "LANG: $LANG"
@@ -23,6 +23,11 @@ LANC="$( echo "$HSTR2" | grep "^Language: " | awk -F': ' '{ print $2 }' )"
 # TZDT="$( echo "$HSTR2" | grep "^Timezone_Code: " | awk -F': ' '{ print $2 }' )"
 KGLC="$( echo "$HSTR2" | grep "^Kdeglobals_Language_Code: " | awk -F': ' '{ print $2 }' )"
 KGCC="$( echo "$HSTR2" | grep "^Kdeglobals_Country_Code: " | awk -F': ' '{ print $2 }' )"
+#regional formats chosen in the installer (LC_TIME, LC_PAPER ...) may belong to another country than the language
+FRMCC="$( echo "${LC_TIME:-$LC_PAPER}" | sed -n 's/^[a-z]\{2,3\}_\([A-Z][A-Z]\)\([.@].*\)\{0,1\}$/\1/p' | tr 'A-Z' 'a-z' )"
+if [ -n "$FRMCC" ] && [ -f "/opt/trinity/share/locale/l10n/$FRMCC/entry.desktop" ] ; then
+  KGCC="$FRMCC"
+fi
 echo "Language: $LANC"
 echo "Kdeglobals_Language_Code: $KGLC"
 echo "Kdeglobals_Country_Code: $KGCC"

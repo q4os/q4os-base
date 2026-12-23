@@ -39,6 +39,8 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     longer replaces the chosen keyboard layout with US, and its technical
     notice at every login is off; Korean: the right Alt is the Hangul key
     when no keyboard variant was chosen (TODO 197)
+  * The first boot removes the development script that older installation
+    media left (TODO 237)
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

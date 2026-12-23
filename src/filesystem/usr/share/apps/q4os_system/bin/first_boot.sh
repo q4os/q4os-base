@@ -82,7 +82,7 @@ fi
 if [ -f "/var/log/installer/syslog" ] ; then
   chmod a+r /var/log/installer/syslog #add read permissions for ordinary users; may not be at install phase, as syslog file is not present yet
 fi
-mv /var/lib/q4os/.devcpq4.sh /tmp/
+rm -f /var/lib/q4os/.devcpq4.sh #development script, shipped by older installation media
 fc-cache & #create fonts cache as early as possible
 
 echo "Detecting Virtualbox guest ..."

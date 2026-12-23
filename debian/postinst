@@ -432,6 +432,15 @@ case "$1" in
     done
   fi
 
+  if is_greater_then_former "4.31.22-a9" && [ -f "/etc/sudoers.d/90_sudo_tmp01" ] ; then
+    #the first user's passwordless sudo is for the first login only: remove it where that login is over but the file stayed
+    FUSR1="$( dash /usr/share/apps/q4os_system/bin/get_first_user.sh --name )"
+    if [ -n "$FUSR1" ] && [ -f "/home/$FUSR1/.local/share/q4os/.frstlogq4.stp" ] && [ ! -f "/etc/q4oslivemedia" ] ; then
+      echo "Removing the temporary sudo configuration of the first login ..."
+      rm -f /etc/sudoers.d/90_sudo_tmp01
+    fi
+  fi
+
   set -e
   echo "[FX] Fixes end."
 #--------------- fixes end --------------------------------------

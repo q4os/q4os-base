@@ -1,3 +1,15 @@
+q4os-base (4.31.22-a7) UNRELEASED; urgency=medium
+
+  * Plasma: a Windows partition opens after a normal Windows shutdown, and an
+    NTFS drive that was not ejected in Windows opens too. udisks2 uses ntfs-3g
+    before the kernel's ntfs3 (udev rule 85-q4os-ntfs.rules).
+  * Trinity: changing a password no longer offers to cut it to 8 characters,
+    the default button of that question locked users out.
+  * The login screen no longer waits 100 seconds for Samba's nmbd when the
+    computer starts without a network (Plasma with the Desktop profile).
+
+ -- Q4OS Team <q4os@q4os.org>  Tue, 22 Dec 2026 22:40:33 +0100
+
 q4os-base (4.31.22-a6) UNRELEASED; urgency=medium
 
   * New Swedish translation (volunteer, q4os-i18n PR #72),

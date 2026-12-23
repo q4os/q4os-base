@@ -1,0 +1,4 @@
+# Q4OS: never offer to cut a new password to 8 characters ("Password Too Long"), always use it as typed.
+# [$i] locks the entry: a "Truncate" + "Do not ask again" saved in a user's own tdepasswdrc is ignored.
+[Notification Messages]
+truncatePassword[$i]=no

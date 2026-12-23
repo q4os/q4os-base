@@ -315,16 +315,15 @@ if [ -n "$SYSTEM_INSTALL" ] ; then
     fi
   fi
   if [ "$PROBE_DPI" -lt "40" ] || [ "$PROBE_DPI" -gt "130" ] ; then
-    MSG2="<p>$(eval_gettext "You may want to enlarge text and widgets size to improve readability. Click OK to run a configuration tool for screen setup and scaling.")</p>"
+    MSG2="<p>$(eval_gettext "Text may be hard to read on this screen. Do you want to open the screen setup and scaling tool?")</p>"
     if false && [ -z "$IS_QUARK_OS" ] && [ "$QDSK_SESSION" = "plasma" ] && [ -f "/usr/bin/kcmshell6" ] ; then
       #disabled now, todo: first fix "kcmshell6 kcm_kscreen" bug - it doesn't exit when clicked the ok button, likely kde bug
       #we need to start the full kded for display resolution to be saved in $HOME/.local/share/kscreen/
 #       export KDE_FULL_SESSION="true"
 #       export KDE_SESSION_VERSION="6"
 #       /usr/bin/kded6 &
-      /usr/bin/kdialog --icon "message" --title "$(eval_gettext "Display setup")" --msgbox "$MSG2"
       echo "[dbg:]before:kcm_kscreen"
-      /usr/bin/kcmshell6 kcm_kscreen
+      /usr/bin/kdialog --icon "message" --title "$(eval_gettext "Display setup")" --yesno "$MSG2" && /usr/bin/kcmshell6 kcm_kscreen
       echo "[dbg:]after:kcm_kscreen"
       # kbuildsycoca6
       sleep 1 #need to write to $HOME/.local/share/kscreen/; why ?
@@ -338,16 +337,14 @@ if [ -n "$SYSTEM_INSTALL" ] ; then
         TDEHOME="" dash /usr/share/apps/q4os_system/bin/dpi_set.sh "$DPICFG1"
       fi
     elif false && [ -z "$IS_QUARK_OS" ] && [ "$QDSK_SESSION" = "plasma" ] && [ -f "/usr/bin/kcmshell6" ] ; then
-      kdialog --icon "message" --title "Q4OS" --caption "$(eval_gettext "Display setup")" --msgbox "$MSG2"
-      FORCE_TSCR="1" /opt/trinity/bin/screenscalerp.exu
+      kdialog --icon "message" --title "Q4OS" --caption "$(eval_gettext "Display setup")" --yesno "$MSG2" && FORCE_TSCR="1" /opt/trinity/bin/screenscalerp.exu
       . /opt/trinity/env/60_q4xftdpi.sh
     elif [ -z "$IS_QUARK_OS" ] && [ "$QDSK_SESSION" = "plasma" ] && [ -f "/usr/bin/kcmshell5" ] ; then
       #we need to start the full kded for display resolution to be saved in $HOME/.local/share/kscreen/
       export KDE_FULL_SESSION="true"
       export KDE_SESSION_VERSION="5"
       LD_BIND_NOW=true /usr/lib/x86_64-linux-gnu/libexec/kf5/start_kdeinit_wrapper --kded +kcminit_startup
-      /usr/bin/kdialog --icon "message" --title "$(eval_gettext "Display setup")" --msgbox "$MSG2"
-      /usr/bin/kcmshell5 kcm_kscreen
+      /usr/bin/kdialog --icon "message" --title "$(eval_gettext "Display setup")" --yesno "$MSG2" && /usr/bin/kcmshell5 kcm_kscreen
       kbuildsycoca5
       sleep 1 #need to write to $HOME/.local/share/kscreen/; why ?
       DPICFG1="$( /usr/bin/kreadconfig5 --file "kcmfonts" --group "General" --key "forceFontDPI" )"
@@ -359,8 +356,7 @@ if [ -n "$SYSTEM_INSTALL" ] ; then
         TDEHOME="" dash /usr/share/apps/q4os_system/bin/dpi_set.sh "$DPICFG1"
       fi
     elif [ "$QDSK_SESSION" = "trinity" ] ; then
-      kdialog --icon "message" --title "Q4OS" --caption "$(eval_gettext "Display setup")" --msgbox "$MSG2"
-      /opt/trinity/bin/screenscalerp.exu
+      kdialog --icon "message" --title "Q4OS" --caption "$(eval_gettext "Display setup")" --yesno "$MSG2" && /opt/trinity/bin/screenscalerp.exu
       . /opt/trinity/env/60_q4xftdpi.sh
     else
       echo "No screen scaling tool to use."

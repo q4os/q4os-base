@@ -282,7 +282,7 @@ msgid "You can review and install them in the <b>Hardware info</b> tool, on its 
 msgstr ""
 
 #, sh-format
-msgid "You may want to enlarge text and widgets size to improve readability. Click OK to run a configuration tool for screen setup and scaling."
+msgid "Text may be hard to read on this screen. Do you want to open the screen setup and scaling tool?"
 msgstr ""
 
 #, sh-format

@@ -117,6 +117,14 @@ if [ -f "/etc/trinity/tdm/tdmrc" ] ; then
   /opt/trinity/bin/kwriteconfig --file "/etc/trinity/tdm/tdmrc" --group "X-*-Greeter" --key "NumLock" "$NUMLOCK_TDM"
   chmod a+r /etc/trinity/tdm/tdmrc
 fi
+
+if [ -f "/etc/trinity/tdm/tdmrc" ] && [ ! -f "/var/lib/tdm/tdmsts" ] ; then
+  #tdm preselects the previous user, at the first login there is none and the password was typed into the user name
+  echo "Preselecting the first user at the login screen ..."
+  mkdir -p /var/lib/tdm
+  printf '[PrevUser]\n:0=%s\n' "$FUSERNAME" > /var/lib/tdm/tdmsts
+  chmod 600 /var/lib/tdm/tdmsts
+fi
 if [ -f "/usr/bin/sddm" ] ; then
   kwrtcfgpm --file "/etc/sddm.conf" --group "General" --key "Numlock" "$NUMLOCK_SDDM"
   chmod a+r /etc/sddm.conf

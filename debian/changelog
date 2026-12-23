@@ -43,6 +43,9 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     media left (TODO 237)
   * Trinity: no "KDE System Settings" in the menu, it came with LibreOffice
     and Okular and opened an empty window (TODO 97)
+  * First login in Trinity: the user is preselected, a password typed right
+    away went into the user name and the right one was then refused once
+    (TODO 185)
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

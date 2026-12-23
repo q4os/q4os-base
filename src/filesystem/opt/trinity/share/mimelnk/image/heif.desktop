@@ -1,0 +1,6 @@
+[Desktop Entry]
+MimeType=image/heif
+Icon=image-x-generic
+Patterns=*.heic;*.HEIC;*.heif;*.HEIF;
+Comment=HEIF Image
+Type=MimeType

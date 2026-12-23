@@ -7,6 +7,8 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     choice made in the Control panel has priority.
   * First login: no "enlarge text" prompt when the monitor tells no size
     (VirtualBox, KVM switches), unless the resolution is 2560 or more.
+  * reportq4 collects /var/log/syslog, the apt history and the session
+    errors, so it shows what happened before the last restart.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

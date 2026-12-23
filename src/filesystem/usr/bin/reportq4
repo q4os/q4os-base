@@ -76,6 +76,12 @@ fi
 if [ -f "/var/log/Xorg.0.log" ] ; then
   tar -u -P -f /tmp/reportq4/qreport.tar /var/log/Xorg.0.log
 fi
+#what happened before the last restart: the journal above holds the current start only on most systems
+for LOGF1 in /var/log/syslog /var/log/apt/history.log "$HOME/.xsession-errors" ; do
+  if [ -f "$LOGF1" ] && [ -r "$LOGF1" ] ; then
+    tar -u -P -f /tmp/reportq4/qreport.tar "$LOGF1"
+  fi
+done
 
 gzip /tmp/reportq4/qreport.tar
 mv /tmp/reportq4/qreport.tar.gz "$( xdg-user-dir DOCUMENTS )"/

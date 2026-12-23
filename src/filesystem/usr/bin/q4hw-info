@@ -216,7 +216,8 @@ fi
 #detect if run inside qemu/kvm
 if [ "$1" = "--qemuguest" ] ; then
   FSETFLAG="1"
-  QEMUA=$( cat /proc/cpuinfo | grep "QEMU" )
+  #the cpu name shows only the cpu models emulated by qemu, a guest run with the host cpu has the real cpu name
+  QEMUA=$( cat /proc/cpuinfo /sys/class/dmi/id/sys_vendor 2>/dev/null | grep "QEMU" )
   if [ -n "$QEMUA" ] ; then
     echo "QemuGuest_Yes"
     exit 0

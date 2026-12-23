@@ -471,9 +471,15 @@ fi
 LANG_PACK_FAIL="0"
 if [ "$SYSTEM_INSTALL" = "live" ] || [ "$SYSTEM_INSTALL" = "classic" ] ; then
   if [ "$QDSK_SESSION" != "plasma" ] ; then
-    pkill --signal SIGCONT qapt_lock.exu
-    dash /usr/share/apps/q4os_system/bin/.addlang_ai_01.sh
-    LANG_PACK_FAIL="$?"
+    #nothing to offer if the language pack came with the installation; the languages below get fonts and input methods too
+    ADDTDEC="$( dash /usr/share/apps/q4os_system/bin/dowqi18.sh --print-tdecode "$LANG" 2>/dev/null | grep "^TDE_Code: " | awk -F': ' '{ print $2 }' )"
+    if [ -n "$ADDTDEC" ] && [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "tde-i18n-$ADDTDEC-trinity" )" != "0" ] && [ -z "$( echo "$LANG" | grep 'zh_\|ja_\|ko_\|th_\|ar_\|he_' )" ] ; then
+      echo "Language pack is installed already: $ADDTDEC"
+    else
+      pkill --signal SIGCONT qapt_lock.exu
+      dash /usr/share/apps/q4os_system/bin/.addlang_ai_01.sh
+      LANG_PACK_FAIL="$?"
+    fi
   fi
 fi
 if [ "$SYSTEM_INSTALL" = "preinstall" ] ; then

@@ -1,0 +1,23 @@
+[MainWindow]
+Height 600=520
+Height 768=660
+Height 800=690
+Height 864=740
+Height 900=770
+Height 1024=880
+Height 1050=900
+Height 1080=920
+Height 1200=1000
+Height 1440=1100
+Height 2160=1500
+Width 800=720
+Width 1024=850
+Width 1152=900
+Width 1280=950
+Width 1366=950
+Width 1440=950
+Width 1600=1000
+Width 1680=1000
+Width 1920=1100
+Width 2560=1300
+Width 3840=1900

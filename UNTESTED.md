@@ -72,3 +72,7 @@ Install-test each item, then delete it; delete this file when it is empty.
   `qinst-vboxguest` in a VirtualBox guest, the language flow on Plasma, Q4OS 5 / 7 and Quark.
   Known and accepted by the owner: another account can block `reportq4` and the language install by creating
   their /tmp directory first (clear message, nothing leaks).
+
+- 2026-12-23 (a220): translations corrected in 18 languages, 2 menu entry names included after a two-reviewer read by Claude; only agreed, clear errors, not reviewed by native speakers; q4os-i18n carries the same files.
+  Checked: msgfmt -c, msgids unchanged, placeholders, tags, accelerators, line breaks. Not checked: on screen (no build, no VM).
+  Before / after / reason per string: task record a220 (REPORT.html).

@@ -7,6 +7,8 @@ q4os-base (4.31.22-a8) UNRELEASED; urgency=medium
     own files into /etc/apt.
   * Removed root paths no Q4OS tool calls: the generic q4sudo.sh runner, the
     old "qapt-key add" action and helper action 8.
+  * Translations corrected in 18 languages, 2 menu entry names included
+    (typos, grammar, wrong meanings, broken tags).
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 09:12:08 +0100
 

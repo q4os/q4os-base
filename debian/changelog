@@ -48,6 +48,7 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     (TODO 185)
   * Trinity: the first KPDF window has a readable size; the first login no
     longer offers a language pack that is already installed (TODO 20)
+  * Trinity, new users: Ctrl+Shift+Esc opens the task manager too (TODO 31)
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

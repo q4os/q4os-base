@@ -1,3 +1,15 @@
+q4os-base (4.31.22-a8) UNRELEASED; urgency=medium
+
+  * Security, computers with more than one user account: the tools no longer
+    use shared names in /tmp for files that end up in commands run as root
+    (application download, language install, VirtualBox additions, system
+    report, locale setup). The setup helper links only the calling user's
+    own files into /etc/apt.
+  * Removed root paths no Q4OS tool calls: the generic q4sudo.sh runner, the
+    old "qapt-key add" action and helper action 8.
+
+ -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 09:12:08 +0100
+
 q4os-base (4.31.22-a7) UNRELEASED; urgency=medium
 
   * Plasma: a Windows partition opens after a normal Windows shutdown, and an

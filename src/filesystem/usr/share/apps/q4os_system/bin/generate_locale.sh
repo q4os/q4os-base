@@ -34,6 +34,13 @@ if [ "${#LOCCL}" -lt "5" ] ; then
   echo "[E] Too short locale \"$LOCCL\", not adding this to generate."
   exit 12
 fi
+#the name goes into the sed expressions below: only the characters a locale name is made of
+case "$LOCCL" in
+  *[!A-Za-z0-9_.@-]*)
+    echo "[E] Not a locale name \"$LOCCL\", not adding this to generate."
+    exit 12
+    ;;
+esac
 echo "Setting locale: $LOCCL"
 if [ -z "$( cat /etc/locale.gen | grep -v "^#" | grep "^$LOCCL UTF-8" )" ] ; then
   sed -i "/#\s*$LOCCL/s/#//g" /etc/locale.gen #uncomment lines with matched locale

@@ -8,22 +8,6 @@ if [ "$1" = "del_tmpsetup_key" ] ; then
   exit
 fi
 
-#remove the complete following code as soon as new q4os-setup compiled
-if [ "$1" != "add" ] ; then
-  exit "10"
-fi
-if [ ! -f "$2" ] ; then
-  exit "11"
-fi
-rm -f /etc/apt/trusted.gpg.d/tmpsetup-key*.gpg
-if [ "$2" = "app_key1.pub" ] ; then
-  GPGKEY="tmpsetup-key1.gpg"
-else
-  GPGKEY="tmpsetup-key2.gpg"
-fi
-gpg --yes --dearmor -o $GPGKEY $2
-if [ -n "$SUDO_USER" ] ; then
-  chown $SUDO_USER $GPGKEY
-else
-  chmod a+rw $GPGKEY
-fi
+#the former "add <file>" action is gone: q4os-setup dearmors the keys itself and no published package
+#calls it; it wrote the key into the current directory as root and gave the file to the calling user
+exit "10"

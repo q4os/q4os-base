@@ -22,8 +22,7 @@ fi
 
 echo "setting [$1/$2] > $3"
 
-CFGDF="/tmp/overridedb.dat"
-rm -f $CFGDF
+CFGDF="$( mktemp )" || exit 121
 
 #config file:
 cat > "$CFGDF" <<EOF

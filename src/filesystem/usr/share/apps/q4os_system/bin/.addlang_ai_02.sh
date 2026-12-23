@@ -25,6 +25,10 @@ dcop_close ()
 
 DQIC="dash /usr/share/apps/q4os_system/bin/dowqi18.sh"
 WKDIR="$( $DQIC --print-tmpdir | grep "^Temporary working dir: " | awk -F': ' '{ print $2 }' )"
+if [ -z "$WKDIR" ] ; then
+  echo "No working directory, exiting ..."
+  exit 1
+fi
 cd $WKDIR
 
 if [ "$SHOW_KD1" != "no" ] ; then

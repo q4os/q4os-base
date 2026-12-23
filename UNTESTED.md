@@ -61,3 +61,14 @@ Install-test each item, then delete it; delete this file when it is empty.
 
 - 2026-12-22: Swedish added (volunteer, q4os-i18n PR #72). Checked: msgfmt -c, placeholders and tags, every string read. Not checked: a Swedish session on screen.
 - 2026-12-22: translations completed to 19 languages (Czech, Hebrew and the gaps in the others written by Claude, not native-reviewed). Checked: msgfmt -c, placeholders and tags. Not checked: on screen, Hebrew right-to-left layout included.
+
+- 4.31.22-a8 (2026-12-23, a219, TODO [72]): private names instead of shared ones in /tmp for files that end up
+  in root commands (`dwnld_instl.sh`, `dowqi18.sh`, `addlanguage`, `.addlang_ai_0*.sh`, `dpkg_reconfigure_ni.sh`,
+  `qinst-vboxguest`, `reportq4`), a locale-name check in `generate_locale.sh`, an owner check in
+  `appsetup2_helper.sh` action 2, and the dead root paths removed (`q4sudo.sh`, helper action 8, `qapt-key add`).
+  VERIFIED in amd64 trixie VMs, Trinity and Plasma, old packages against the built debs: Profiler both ways,
+  Chrome from the Software Centre, the language pack dialog flow, partial upgrades, the scripted security checks.
+  Still to run: the first login of a new install (language, keyboard, locale: where these scripts normally run),
+  `qinst-vboxguest` in a VirtualBox guest, the language flow on Plasma, Q4OS 5 / 7 and Quark.
+  Known and accepted by the owner: another account can block `reportq4` and the language install by creating
+  their /tmp directory first (clear message, nothing leaks).

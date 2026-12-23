@@ -2,6 +2,27 @@
 
 export PATH="$PATH:/opt/trinity/bin"
 
+#true when file $1 may be linked into /etc/apt: the caller is root itself, or the file is a regular file
+#owned by the user who called sudo, or by root. A file some other account left in a shared directory
+#such as /tmp is refused.
+tmpsetup_file_ok () {
+  if [ ! -f "$1" ] ; then
+    return 1
+  fi
+  if [ -z "$SUDO_UID" ] || [ "$SUDO_UID" = "0" ] ; then
+    return 0
+  fi
+  if [ -L "$1" ] ; then
+    return 1
+  fi
+  FOWNER1="$( stat -c %u "$1" 2>/dev/null )"
+  if [ "$FOWNER1" = "$SUDO_UID" ] || [ "$FOWNER1" = "0" ] ; then
+    return 0
+  fi
+  echo "Not used, the file belongs to another user: $1"
+  return 1
+}
+
 if [ "$1" = "1" ] ; then
   rm -f /etc/apt/sources.list.d/tmpsetup.list
   rm -f /etc/apt/preferences.d/pin98-tmpsetup
@@ -13,16 +34,16 @@ if [ "$1" = "2" ] ; then
   rm -f /etc/apt/preferences.d/pin98-tmpsetup
   rm -f /etc/apt/trusted.gpg.d/tmpsetup-key*.gpg
   CURRDIR1="$(pwd)"
-  if [ -f "$CURRDIR1/tmpsetup.list" ] ; then
+  if tmpsetup_file_ok "$CURRDIR1/tmpsetup.list" ; then
     ln -f -s $CURRDIR1/tmpsetup.list /etc/apt/sources.list.d/tmpsetup.list
   fi
-  if [ -f "$CURRDIR1/pin-tmpsetup" ] ; then
+  if tmpsetup_file_ok "$CURRDIR1/pin-tmpsetup" ; then
     ln -f -s $CURRDIR1/pin-tmpsetup /etc/apt/preferences.d/pin98-tmpsetup
   fi
-  if [ -f "$CURRDIR1/tmpsetup-key1.gpg" ] ; then
+  if tmpsetup_file_ok "$CURRDIR1/tmpsetup-key1.gpg" ; then
     ln -f -s $CURRDIR1/tmpsetup-key1.gpg /etc/apt/trusted.gpg.d/tmpsetup-key1.gpg
   fi
-  if [ -f "$CURRDIR1/tmpsetup-key2.gpg" ] ; then
+  if tmpsetup_file_ok "$CURRDIR1/tmpsetup-key2.gpg" ; then
     ln -f -s $CURRDIR1/tmpsetup-key2.gpg /etc/apt/trusted.gpg.d/tmpsetup-key2.gpg
   fi
 fi
@@ -59,9 +80,8 @@ if [ "$1" = "7" ] ; then
   chmod a+r /etc/q4os/q4base.conf
 fi
 
-if [ "$1" = "8" ] ; then
-  dash /tmp/.custom_script.sh
-fi
+#"8" ran /tmp/.custom_script.sh as root, a fixed name in a directory every account can write to.
+#No Q4OS tool calls it, removed.
 
 if [ "$1" = "9" ] ; then
   dash /usr/share/apps/q4os_system/bin/qapt_fix.sh --noninteractive 2>&1

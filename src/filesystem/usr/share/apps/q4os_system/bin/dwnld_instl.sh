@@ -32,7 +32,9 @@ if [ -z "$APPICON" ] ; then
   APPICON=""
 fi
 if [ -z "$WKDIR" ] ; then
-  WKDIR="/tmp/.dwnlinstl"
+  #a new directory of this user alone: the installer downloaded into it is run afterwards, and the
+  #former /tmp/.dwnlinstl was shared with, and writable by, every account
+  WKDIR="$( mktemp -d /tmp/.dwnlinstl.XXXXXX )" && chmod a+rX "$WKDIR" #readable as before, writable by this user only
 fi
 if [ -z "$EXECI" ] ; then
   EXECI="0"

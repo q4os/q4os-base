@@ -15,20 +15,20 @@ if [ "$( q4hw-info --vboxguest )" != "VBoxGuest_Yes" ] ; then
   exit 31
 fi
 
-mkdir -p /tmp/.vboxguestcd
+VBOXCDDIR1="$( mktemp -d )" || exit 39 #the installer on it runs as root: a directory nobody else can prepare
 sudo eject /dev/cdrom 2> /dev/null
-if [ ! -f "/tmp/.vboxguestcd/VBoxLinuxAdditions.run" ] ; then
+if [ ! -f "$VBOXCDDIR1/VBoxLinuxAdditions.run" ] ; then
   echo
   echo "Please proceed at Virtualbox host:"
   echo "  Main menu > Devices > Insert Guest Additions CD Image"
   echo
   echo "Waiting for Virtualbox guest additions CD image ..."
-  while [ ! -f "/tmp/.vboxguestcd/VBoxLinuxAdditions.run" ] ; do
-    sudo mount /dev/cdrom /tmp/.vboxguestcd 2> /dev/null
+  while [ ! -f "$VBOXCDDIR1/VBoxLinuxAdditions.run" ] ; do
+    sudo mount /dev/cdrom $VBOXCDDIR1 2> /dev/null
     sleep 0.2
   done
 fi
-sudo cp /tmp/.vboxguestcd/VBoxLinuxAdditions.run /var/lib/q4os/
+sudo cp $VBOXCDDIR1/VBoxLinuxAdditions.run /var/lib/q4os/
 echo "[I] Installation media ready."
 sudo eject /dev/cdrom 2> /dev/null
 

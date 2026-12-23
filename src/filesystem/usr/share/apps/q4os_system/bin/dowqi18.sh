@@ -23,7 +23,7 @@ else
   #WDIR2=""
 fi
 
-TMPDIR01="/tmp/q4ilocinst.58FgtP1.q4os.$USER.tmp"
+TMPDIR01="/tmp/q4ilocinst.58FgtP1.q4os.$( id -u ).tmp"
 LOCALES_FL="/usr/share/apps/q4os_system/share/debtde.cod" #maps debian locales into their tde codes and human readable names
 PACKAGES_FL="Packages.ok" #downloaded from tde repository
 # TMP_CODES_FL="codes.tmp" # maps tde codes into human readable names, file is generated from packages file, the same format as $LOCALES_FL
@@ -189,7 +189,8 @@ apt_update ()
 # dialog to select a language
 select_language_gui ()
 {
-  local WRKFL1="/tmp/.tmpflx04.tmp"
+  local WRKFL1
+  WRKFL1="$( mktemp )" || return 1
   cat $LOCALES_FL | grep -v "^#" | grep -v "^$" | awk -F';' '{ print $1 ";" $2 ";" $8 }' | sort > $WRKFL1
   sed -i 's/ /_/' $WRKFL1
   local PRESELECT1="$1" ; if [ -z "$PRESELECT1" ] ; then PRESELECT1="US" ; fi
@@ -229,8 +230,18 @@ if [ -z "$1" ] ; then
   print_help
 fi
 
-mkdir -p $TMPDIR01
-cd $TMPDIR01
+case "$1" in
+  --print-tmpdir|--list|--install|--get)
+    #only the actions that work in the directory. The packages in it get installed as root: use it only
+    #when it belongs to this user alone
+    mkdir -p $TMPDIR01
+    if [ -L "$TMPDIR01" ] || [ ! -O "$TMPDIR01" ] || ! chmod 700 "$TMPDIR01" ; then
+      echo "Directory $TMPDIR01 belongs to another user, exiting ..."
+      exit 1
+    fi
+    cd $TMPDIR01 || exit 1
+    ;;
+esac
 
 if [ "$1" = "--print-tmpdir" ] ; then
   echo "Temporary working dir: $TMPDIR01"

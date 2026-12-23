@@ -62,7 +62,7 @@ if [ "$3" = "true" ] && dash /usr/share/apps/q4os_system/bin/print_package_versi
   AUTORUNSCR="/home/$FUSRNAME/.trinity/Autostart/msginfo1.sh"
   echo "kdialog --caption \"\" --title \"System update\" --icon q4oslogo2 --msgbox \"<p><b>Q4OS $(get-q4os-version) $Q4RLS</b></p><p>Trinity desktop has been upgraded to version <b>$2</b>.</p>\" &" > $AUTORUNSCR
   echo "rm -f $AUTORUNSCR" >> $AUTORUNSCR
-  chmod a+rwx $AUTORUNSCR
+  chmod a+rx $AUTORUNSCR
 fi
 if [ -d "/home/$FUSRNAME/.local/share/q4os/log/" ] ; then
   echo "Copying logfile ..."

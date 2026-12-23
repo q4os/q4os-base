@@ -1,6 +1,12 @@
 #!/bin/sh
 
-mkdir -p /tmp/reportq4/files
+#a fresh directory of this user: never one that another account prepared
+rm -rf /tmp/reportq4 2> /dev/null
+if ! mkdir -m 700 /tmp/reportq4 ; then
+  echo "Cannot create directory /tmp/reportq4, exiting ..."
+  exit 1
+fi
+mkdir /tmp/reportq4/files
 
 echo "get_q4os_version.sh : $( get_q4os_version.sh )" >> /tmp/reportq4/files/rep01.txt
 echo "uname -a : $( uname -a )" >> /tmp/reportq4/files/rep01.txt

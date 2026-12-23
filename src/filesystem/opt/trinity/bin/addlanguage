@@ -10,6 +10,10 @@ export TEXTDOMAIN="q4os-base"
 
 DQIC="dash /usr/share/apps/q4os_system/bin/dowqi18.sh"
 WKDIR="$( $DQIC --print-tmpdir | grep "^Temporary working dir: " | awk -F': ' '{ print $2 }' )"
+if [ -z "$WKDIR" ] ; then
+  echo "No working directory, exiting ..."
+  exit 1
+fi
 cd $WKDIR
 
 sudo -k ; sudo -p "Enter your password: " echo > /dev/null #validate sudo password

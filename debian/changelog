@@ -24,6 +24,8 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     desktop session.
   * Trinity: a new user gets dates, currency and paper size of the regional
     formats chosen in the installer, not of the language.
+  * Reverting the desktop to defaults brings the look of a new account, not
+    the old blue one.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

@@ -2,7 +2,7 @@
 
 export PATH="$PATH:/opt/trinity/bin"
 
-#true when file $1 may be linked into /etc/apt: the caller is root itself, or the file is a regular file
+#true when file $1 may be copied into /etc/apt: the caller is root itself, or the file is a regular file
 #owned by the user who called sudo, or by root. A file some other account left in a shared directory
 #such as /tmp is refused.
 tmpsetup_file_ok () {
@@ -33,18 +33,19 @@ if [ "$1" = "2" ] ; then
   rm -f /etc/apt/sources.list.d/tmpsetup.list
   rm -f /etc/apt/preferences.d/pin98-tmpsetup
   rm -f /etc/apt/trusted.gpg.d/tmpsetup-key*.gpg
+  #copies, not links: a link left by a crashed setup would point to a free name in /tmp
   CURRDIR1="$(pwd)"
   if tmpsetup_file_ok "$CURRDIR1/tmpsetup.list" ; then
-    ln -f -s $CURRDIR1/tmpsetup.list /etc/apt/sources.list.d/tmpsetup.list
+    install -T -o root -g root -m 644 "$CURRDIR1/tmpsetup.list" /etc/apt/sources.list.d/tmpsetup.list
   fi
   if tmpsetup_file_ok "$CURRDIR1/pin-tmpsetup" ; then
-    ln -f -s $CURRDIR1/pin-tmpsetup /etc/apt/preferences.d/pin98-tmpsetup
+    install -T -o root -g root -m 644 "$CURRDIR1/pin-tmpsetup" /etc/apt/preferences.d/pin98-tmpsetup
   fi
   if tmpsetup_file_ok "$CURRDIR1/tmpsetup-key1.gpg" ; then
-    ln -f -s $CURRDIR1/tmpsetup-key1.gpg /etc/apt/trusted.gpg.d/tmpsetup-key1.gpg
+    install -T -o root -g root -m 644 "$CURRDIR1/tmpsetup-key1.gpg" /etc/apt/trusted.gpg.d/tmpsetup-key1.gpg
   fi
   if tmpsetup_file_ok "$CURRDIR1/tmpsetup-key2.gpg" ; then
-    ln -f -s $CURRDIR1/tmpsetup-key2.gpg /etc/apt/trusted.gpg.d/tmpsetup-key2.gpg
+    install -T -o root -g root -m 644 "$CURRDIR1/tmpsetup-key2.gpg" /etc/apt/trusted.gpg.d/tmpsetup-key2.gpg
   fi
 fi
 

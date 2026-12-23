@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=KDE System Settings
+GenericName=KDE System Settings
+Exec=systemsettings
+TryExec=systemsettings
+Icon=preferences-system
+Type=Application
+StartupNotify=true
+Categories=Qt;KDE;Settings;
+#comes with KDE programs (LibreOffice, Okular) and opens an empty window in Trinity
+NotShowIn=KDE;TDE;

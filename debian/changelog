@@ -41,6 +41,8 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     when no keyboard variant was chosen (TODO 197)
   * The first boot removes the development script that older installation
     media left (TODO 237)
+  * Trinity: no "KDE System Settings" in the menu, it came with LibreOffice
+    and Okular and opened an empty window (TODO 97)
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

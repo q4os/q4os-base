@@ -1,0 +1,4 @@
+# Q4OS: the touchpad is off while typing, as the driver has it by default; Trinity's own default switches that off
+# and a palm on the touchpad moves the cursor in the text. A choice made in the Control panel has priority.
+[Touchpad]
+OffWhileTyping=true

@@ -1,0 +1,10 @@
+// Q4OS: an administrator (group sudo) sitting at the computer opens internal disks, a Windows partition for
+// example, without a password. The .pkla files in /etc/polkit-1/localauthority do the same on Q4OS 5 and
+// Quark 24.04, newer polkit does not read them.
+polkit.addRule(function(action, subject) {
+    if ((action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+         action.id == "org.freedesktop.udisks2.filesystem-mount-other-seat") &&
+        subject.local && subject.active && subject.isInGroup("sudo")) {
+        return polkit.Result.YES;
+    }
+});

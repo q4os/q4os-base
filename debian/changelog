@@ -19,6 +19,9 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
   * Copying to a USB stick: at most 64 MB wait in memory, so the progress
     bar no longer stands at 100 % while most of a big file is missing
     (kernel 6.2 and newer).
+  * Administrators open internal disks, a Windows partition for example,
+    without a password again on Q4OS 6, 7 and Quark 26.04, only in a local
+    desktop session.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

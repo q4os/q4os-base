@@ -94,3 +94,5 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
 - 2026-12-24 (a224, TODO 89): `addlanguage` asks and reports in windows. Tested on Q4OS 6 Trinity: German chosen, pack installed, German desktop after the restart; Cancel in the chooser and at the password changes nothing. Not tested: without network, Q4OS 5 / 7. The Control panel button is tdebase patch 065 (next TDE round).
 
 - 2026-12-24 (a224, TODO 98): Welcome screen for administrators added later. Tested on Q4OS 6 Trinity and Plasma (Wayland): shown at the first and second login once, unticking removes it, a plain user does not get it. Not tested: Plasma X11, LXQt, Q4OS 5 / 7, Quark.
+
+- 2026-12-24 (a224, TODO 84): `webbrowser_tde.sh`, used by the Web Browser icon after tdebase patch 066 (next TDE round). Tested on Q4OS 6 Trinity: the default browser opens, Konqueror when it is missing.

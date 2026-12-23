@@ -59,6 +59,9 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
   * Application setup: its temporary repository, pin and keys are root's own
     copies in /etc/apt, not links into /tmp, and leftovers of a crash are
     removed at the next boot (TODO 221)
+  * Trinity: "Install New Language" in the Control panel (Country/Region &
+    Language) installs a language pack and sets the language without a
+    terminal. The button itself comes with the next Trinity build.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

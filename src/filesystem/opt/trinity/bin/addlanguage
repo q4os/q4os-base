@@ -1,57 +1,82 @@
 #!/bin/sh
 
-#script to add new language into q4os:
-#- offer languages to setup
-#- setup global locale
-#- download and install tde language pack
+#Control panel > Language: choose the language of the desktop and set it
+#- generate the locale and make it the system one
+#- download and install the Trinity language pack
+#- set the language for this user, it is active from the next login
 
 . gettext.sh
 export TEXTDOMAIN="q4os-base"
+export PATH="/opt/trinity/bin:$PATH"
 
-DQIC="dash /usr/share/apps/q4os_system/bin/dowqi18.sh"
-WKDIR="$( $DQIC --print-tmpdir | grep "^Temporary working dir: " | awk -F': ' '{ print $2 }' )"
-if [ -z "$WKDIR" ] ; then
-  echo "No working directory, exiting ..."
-  exit 1
-fi
-cd $WKDIR
+QBIN="/usr/share/apps/q4os_system/bin"
 
-sudo -k ; sudo -p "Enter your password: " echo > /dev/null #validate sudo password
-if [ $? != "0" ] ; then
-  echo "Bad sudo password, exiting ..."
-  exit 1
-fi
-rm -f *.deb
+dcop_close ()
+{
+  [ -n "$DCOPREF" ] || return 0
+  dcop $DCOPREF close
+  unset DCOPREF
+}
 
-WKVAR01="$( $DQIC --select-lang )"
+print_syslang ()
+{
+  tr -d '"' < /etc/default/locale | sed -n 's/^LANG=//p' | tail -n1
+}
+
+is_locale_generated ()
+{
+  locale -a | grep -qix "$( echo "$1" | sed 's/UTF-8/utf8/' )"
+}
+
+WKVAR01="$( dash $QBIN/dowqi18.sh --select-lang "${LANG%%.*}" )"
 if [ "$?" != "0" ] ; then
   echo "Canceled, exiting ..."
   exit 1
 fi
-LANC="$( echo $WKVAR01 | awk -F';' '{ print $1 }' )"
-LOCC="$( echo $WKVAR01 | awk -F';' '{ print $2 }' )"
-TDEC="$( echo $WKVAR01 | awk -F';' '{ print $3 }' )"
+LANC="$( echo "$WKVAR01" | awk -F';' '{ print $1 }' | tr '_' ' ' )"
+LOCC="$( echo "$WKVAR01" | awk -F';' '{ print $2 }' )"
+TDEC="$( echo "$WKVAR01" | awk -F';' '{ print $3 }' )"
+[ -n "$LOCC" ] || exit 1
 echo "Locale selected: \"$LOCC\""
-sudo dash /usr/share/apps/q4os_system/bin/generate_locale.sh "$LOCC"
+KGLC="$( dash $QBIN/dowqi18.sh --print-tdecode "$LOCC" | grep "^Kdeglobals_Language_Code: " | awk -F': ' '{ print $2 }' )"
+KGLC="${KGLC:-en_US}"
+KDGLF="$HOME/.trinity/share/config/kdeglobals"
+WASLANG="$( print_syslang );$( kreadcfgpm --file "$KDGLF" --group "Locale" --key "Language" )"
 
-if [ -z "$TDEC" ] ; then
-  echo "Finished." #tde langpack not available
+if [ "$( print_syslang )" != "$LOCC" ] || ! is_locale_generated "$LOCC" ; then
+  tdesudo -d --noignorebutton --comment "$(gettext -d appsetup2 "Enter your password to continue:")" "dash $QBIN/generate_locale.sh $LOCC --set"
+  #tdesudo always exits 0, so look at the result
+  if [ "$( print_syslang )" != "$LOCC" ] || ! is_locale_generated "$LOCC" ; then
+    echo "Locale not set, password not entered probably, exiting ..."
+    exit 1
+  fi
+fi
+
+if [ -n "$TDEC" ] && [ "$( dash $QBIN/print_package_version.sh "tde-i18n-$TDEC-trinity" )" = "0" ] ; then
+  DCOPREF="$( kdialog --icon "message" --title "$(eval_gettext "Language")" --caption "setup" --progressbar "$(eval_gettext "Downloading language pack, please wait ...")" )"
+  dcop $DCOPREF setProgress 10
+  dash $QBIN/dowqi18.sh --aptupdate
+  RESLT="$?"
+  if [ "$RESLT" != "0" ] && [ "$RESLT" != "21" ] ; then #21: package system busy
+    dcop_close
+    kdialog --icon "message" --caption "$(eval_gettext "Language pack")" --sorry "<p>$(eval_gettext "Unable to update, check Internet connection please.")</p>"
+    exit 1
+  fi
+  dcop $DCOPREF setProgress 40
+  dash $QBIN/dowqi18.sh --install2 "$TDEC" "$LOCC"
+  dcop_close
+  if [ "$( dash $QBIN/print_package_version.sh "tde-i18n-$TDEC-trinity" )" = "0" ] ; then
+    kdialog --icon "message" --caption "$(eval_gettext "Language pack")" --sorry "<p>$(eval_gettext "Installation has not completed, package system is busy. Try it few minutes later please.")</p>"
+    exit 1
+  fi
+  PCKINST="1"
+fi
+
+kwrtcfgpm --file "$KDGLF" --group "Locale" --key "Language" "$KGLC"
+
+if [ "$WASLANG" = "$LOCC;$KGLC" ] && [ -z "$PCKINST" ] ; then
+  echo "Language already set, nothing to do."
   exit 0
 fi
-
-$DQIC --aptupdate
-if [ "$?" != "0" ] ; then
-  echo "Unable to update APT. Exiting ..."
-  /opt/trinity/bin/kdialog --icon "message" --caption "$(eval_gettext "Language pack")" --sorry "<p>$(eval_gettext "Unable to update, check Internet connection please.")</p>" &
-  exit 1
-fi
-
-$DQIC --install2 "$TDEC" "$LOCC"
-if [ "$?" != "0" ] ; then
-  echo "Installation has not completed, package system is busy. Try it few minutes later please. Exiting ..."
-  /opt/trinity/bin/kdialog --icon "message" --caption "$(eval_gettext "Language pack")" --sorry "<p>$(eval_gettext "Installation has not completed, package system is busy. Try it few minutes later please.")</p>" &
-  exit 1
-fi
-
 echo "Language \"$LANC\" has been added to system."
-/opt/trinity/bin/kdialog --icon "message" --title "$(eval_gettext "Language")" --caption "setup" --msgbox "<p>$(eval_gettext "Language <b>\${LANC}</b> has been added to system.")</p>" &
+kdialog --icon "message" --title "$(eval_gettext "Language")" --caption "setup" --msgbox "<p>$(eval_gettext "Language <b>\${LANC}</b> has been added to system.")</p><p>$(eval_gettext "Please log in again for the changes to take effect.")</p>"

@@ -51,6 +51,7 @@ deinit1 () {
   export XDG_CONFIG_DIRS="$ORIG_XDG_CONFIG_DIRS"
   unset ORIG_PATH
   unset ORIG_XDG_CONFIG_DIRS
+  [ -z "$ROOTXAUTH1" ] || rm -f "$ROOTXAUTH1"
   unset ROOTXAUTH1
   unset SYSTEM_INSTALL
   unset TEXTDOMAIN
@@ -152,14 +153,13 @@ echo "Active user: $ACTIVE_USER"
 if [ "$ACTIVE_USER" = "$FIRST_USER" ] || [ -f "/etc/sudoers.d/90_sudo_tmp01" ] ; then
   /usr/share/apps/q4os_system/bin/qapt_lock.exu --lock --sig-me &
   export SYSTEM_INSTALL="$( kreadcfgpm --file "/etc/q4os/q4base.conf" --group "OnInstall" --key "install_type" )"
+  #a private copy, only root's tools below read it: whoever has this file can control the session
   if [ -f "$XAUTHORITY" ] ; then
-    cp $XAUTHORITY /tmp/.wkrootxauth
+    export ROOTXAUTH1="$( mktemp /tmp/.wkrootxauth-XXXXXX )"
+    cp "$XAUTHORITY" "$ROOTXAUTH1"
   elif [ -f "$HOME/.Xauthority" ] ; then
-    cp $HOME/.Xauthority /tmp/.wkrootxauth
-  fi
-  if [ -f "/tmp/.wkrootxauth" ] ; then
-    chmod a+r /tmp/.wkrootxauth
-    export ROOTXAUTH1="/tmp/.wkrootxauth"
+    export ROOTXAUTH1="$( mktemp /tmp/.wkrootxauth-XXXXXX )"
+    cp "$HOME/.Xauthority" "$ROOTXAUTH1"
   else
     echo "error: no xauthority file."
   fi
@@ -261,9 +261,8 @@ if [ "$XDG_SESSION_TYPE" = "wayland" ] && [ "$QDSK_SESSION" = "plasma" ] && [ -f
   echo "WAYLAND_DISPLAY: $WAYLAND_DISPLAY"
   echo "DISPLAY:         $DISPLAY"
   echo "XAUTHORITY:      $XAUTHORITY"
-  cp $XAUTHORITY /tmp/.wkrootxauth
-  chmod a+r /tmp/.wkrootxauth
-  export ROOTXAUTH1="/tmp/.wkrootxauth"
+  [ -n "$ROOTXAUTH1" ] || export ROOTXAUTH1="$( mktemp /tmp/.wkrootxauth-XXXXXX )"
+  cp "$XAUTHORITY" "$ROOTXAUTH1"
 elif [ ! -x "$TDEDIR/bin/twin" ] && [ -x "/usr/bin/kwin_x11" ] ; then
   #X11 session where Trinity is not installed: Plasma's own window manager serves the dialogs of this script
   kwin_frstcfg ; KWIN_FRSTCFG="1"

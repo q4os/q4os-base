@@ -557,6 +557,17 @@ if [ "$QAPTDISTR1" != "bookworm" ] && [ "$QAPTDISTR1" != "bullseye" ] && [ "$QAP
   fi
 fi
 
+if [ -z "$SYSTEM_INSTALL" ] && [ -n "$FIRST_USER" ] && [ "$ACTIVE_USER" != "$FIRST_USER" ] && id -nG | grep -qw "sudo" ; then
+  #an administrator added later gets the Welcome screen too, the first user has it from the installation. Not the
+  #other users: most of its items need the administrator password. Plasma: see first_plasma_session.sh, this script
+  #does not run on Wayland
+  echo "Creating welcome screen autostart link ..."
+  if [ -f "/usr/share/applications/q4os-welcome-screen.desktop" ] ; then
+    mkdir -p "$HOME/.configtde/autostart"
+    ln -s -f /usr/share/applications/q4os-welcome-screen.desktop "$HOME/.configtde/autostart/"
+  fi
+fi
+
 if [ -n "$SYSTEM_INSTALL" ] && [ "$LANG_PACK_FAIL" != "0" ] ; then
   echo "language pack installation failed, creating desktop shortcut .."
   cp "/usr/share/apps/q4os_system/share/.instlq4langpack.desktop" "$( xdg-user-dir DESKTOP )/instlq4langpack.desktop"

@@ -36,8 +36,19 @@ if [ "$QAPTDISTR1" = "bookworm" ] || [ "$QAPTDISTR1" = "raspbian12" ] ; then
   # chmod a+r "$XDGCFGHOMEFULL/powermanagementprofilesrc"
 fi
 
-if [ "$ACTIVE_USER" = "$FIRST_USER" ] ; then
-  echo "Exclude welcome screen from session recovery for first user ..."
+WELCOME1="/usr/share/applications/q4os-welcome-screen5.desktop"
+if [ -n "$FIRST_USER" ] && [ "$ACTIVE_USER" != "$FIRST_USER" ] && [ -f "$WELCOME1" ] && id -nG | grep -qw "sudo" ; then
+  #an administrator added later gets the Welcome screen too, the first user has it from the installation. Not the
+  #other users: most of its items need the administrator password
+  echo "Creating welcome screen autostart link ..."
+  mkdir -p "$XDGCFGHOMEFULL/autostart"
+  ln -s -f "$WELCOME1" "$XDGCFGHOMEFULL/autostart/"
+  #too late for the autostart of this session
+  ( sleep 6 ; exec /usr/bin/welcome-screen5.exu ) > /dev/null 2>&1 &
+fi
+
+if [ "$ACTIVE_USER" = "$FIRST_USER" ] || [ -L "$XDGCFGHOMEFULL/autostart/q4os-welcome-screen5.desktop" ] ; then
+  echo "Exclude welcome screen from session recovery ..."
   # kwrtcfgpm --file "$XDGCFGHOMEFULL/ksmserverrc" --group "General" --key "loginMode" "default"
   kwrtcfgpm --file "$XDGCFGHOMEFULL/ksmserverrc" --group "General" --key "excludeApps" "welcome-screen5.exu"
   # chmod a+r "$XDGCFGHOMEFULL/ksmserverrc"

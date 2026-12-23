@@ -305,6 +305,15 @@ fi
 if [ -n "$SYSTEM_INSTALL" ] ; then
   PROBE_DPI="$( q4hw-info --probe-dpi | tail -n1 )"
   echo "dpi probed: $PROBE_DPI"
+  if [ "$PROBE_DPI" = "0" ] ; then
+    #the monitor tells no usable size (VirtualBox, KVM switches, TVs ...), "unknown" is not "tiny":
+    #ask only where the resolution is so high that the text is likely small
+    XRESW="$( LANG="C" xrandr 2>/dev/null | sed -n 's/^Screen .* current \([0-9]*\) x .*/\1/p' | head -n1 )"
+    echo "screen width: $XRESW"
+    if [ "${XRESW:-0}" -lt "2560" ] ; then
+      PROBE_DPI="96"
+    fi
+  fi
   if [ "$PROBE_DPI" -lt "40" ] || [ "$PROBE_DPI" -gt "130" ] ; then
     MSG2="<p>$(eval_gettext "You may want to enlarge text and widgets size to improve readability. Click OK to run a configuration tool for screen setup and scaling.")</p>"
     if false && [ -z "$IS_QUARK_OS" ] && [ "$QDSK_SESSION" = "plasma" ] && [ -f "/usr/bin/kcmshell6" ] ; then

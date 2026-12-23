@@ -33,6 +33,8 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
   * New accounts: Alt+Shift switches keyboard layouts on both desktops.
   * The passwordless sudo of the first login is removed on upgrade where it
     stayed behind.
+  * Trinity, new accounts: SMPlayer shows videos in its own window without
+    graphics acceleration, and knows the DVD drive (TODO 175, 189)
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

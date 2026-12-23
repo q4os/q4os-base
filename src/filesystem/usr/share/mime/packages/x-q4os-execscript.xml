@@ -3,7 +3,7 @@
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
     <mime-type type="application/x-q4os-execscript">
         <comment>Q4OS installer</comment>
-        <icon name="application-x-tar"/>
+        <icon name="system-software-install"/>
         <!-- <magic priority="60">
             <match offset="0" type="string" value="#!/bin/sh"/>
       </magic> -->

@@ -1,7 +1,7 @@
 [Desktop Entry]
 #defines mime type, the same as /usr/share/mime/packages/*.desktop
 Comment=Q4OS installer
-Icon=application-x-tar
+Icon=system-software-install
 MimeType=application/x-q4os-execscript
 Patterns=*.esh
 Type=MimeType

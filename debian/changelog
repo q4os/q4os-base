@@ -26,6 +26,13 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     formats chosen in the installer, not of the language.
   * Reverting the desktop to defaults brings the look of a new account, not
     the old blue one.
+  * A package update interrupted by a power cut is repaired at the next
+    start; the repair service runs only then.
+  * Trinity, new accounts: the monitor resolution can be changed without a
+    hidden switch.
+  * New accounts: Alt+Shift switches keyboard layouts on both desktops.
+  * The passwordless sudo of the first login is removed on upgrade where it
+    stayed behind.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

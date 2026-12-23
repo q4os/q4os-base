@@ -83,3 +83,8 @@ Tested on 6.11 r2 as an upgrade (.deb), Trinity and Plasma Basic VMs; per item i
 Not tested: Q4OS 5 / 7 and Quark; a real USB stick (rule 85-q4os-usbstick, tested on an emulated USB 3 disk, no loss
 of speed seen); a real touchpad (simulated one); the weekly job inside a real release upgrade (checked with a held
 dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Trinity has no viewer for them.
+
+- 2026-12-23 (a224): boot-time repair (q4os_pkgrepair.service), Alt+Shift and screen control defaults of new accounts, leftover first-login sudo rule.
+  Tested in VMs on Q4OS 6: a hard reset in the middle of an unpack on Plasma (repaired at start), a healthy start on both desktops (skipped), a new
+  account on Trinity, Alt+Shift with us,cz on both, the sudo rule with a finished and an unfinished first login. Not tested: a repair without network
+  (the package comes from apt's cache or the next run), a new account on Plasma, Quark, Q4OS 5, a full install with an interrupted first login.

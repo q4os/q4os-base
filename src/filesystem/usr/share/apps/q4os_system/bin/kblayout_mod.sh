@@ -142,6 +142,12 @@ if [ "$FLG1_TGGL" = "1" ] ; then
   fi
 fi
 
+#options of a new Plasma account: Alt+Shift switches the layouts, unless the installation set another way
+KB_PLASMA_OPTIONS="$KB_READ_OPTIONS"
+if ! echo "$KB_PLASMA_OPTIONS" | grep -q 'grp:' ; then
+  KB_PLASMA_OPTIONS="${KB_PLASMA_OPTIONS:+$KB_PLASMA_OPTIONS,}grp:alt_shift_toggle"
+fi
+
 #set out kb_model
 KB_SYS_WRITE_MODEL="$KB_READ_MODEL"
 if [ -z "$KB_SYS_WRITE_MODEL" ] ; then
@@ -158,6 +164,7 @@ echo " calc_tdelive_kxkb_layout: $KB_TDELIVE_LAYOUT"
 echo " calc_tde_kxkb_layout:     $KB_TDE_LAYOUT"
 echo " calc_plasma_kxkb_layout:  $KB_PLASMA_LAYOUT"
 echo " calc_plasma_kxkb_variant: $KB_PLASMA_VARIANT"
+echo " calc_plasma_kxkb_options: $KB_PLASMA_OPTIONS"
 
 if [ -z "$1" ] || [ "$1" = "--only-show" ] ; then
   exit
@@ -224,6 +231,8 @@ elif [ "$1" = "--write-plasmaconfig" ] ; then
   kwrtcfgpm --file "$KXKB_CFGFL_2" --group "Layout" --key "LayoutList" "$KB_PLASMA_LAYOUT"
   kwrtcfgpm --file "$KXKB_CFGFL_2" --group "Layout" --key "VariantList" "$KB_PLASMA_VARIANT"
   kwrtcfgpm --file "$KXKB_CFGFL_2" --group "Layout" --key "Use" "true"
+  kwrtcfgpm --file "$KXKB_CFGFL_2" --group "Layout" --key "Options" "$KB_PLASMA_OPTIONS"
+  kwrtcfgpm --file "$KXKB_CFGFL_2" --group "Layout" --key "ResetOldOptions" "true"
   if [ -n "$KB_SYS_WRITE_MODEL" ] ; then
     kwrtcfgpm --file "$KXKB_CFGFL_2" --group "Layout" --key "Model" "$KB_SYS_WRITE_MODEL"
   fi

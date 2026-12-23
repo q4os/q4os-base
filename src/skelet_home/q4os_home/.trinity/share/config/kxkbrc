@@ -1,6 +1,7 @@
 [Layout]
-EnableXkbOptions=false
+EnableXkbOptions=true
 LayoutList=us
+Options=grp:alt_shift_toggle
 ResetOldOptions=false
 ShowFlag=true
 ;ShowSingle=true

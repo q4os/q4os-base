@@ -76,3 +76,10 @@ Install-test each item, then delete it; delete this file when it is empty.
 - 2026-12-23 (a220): translations corrected in 18 languages, 2 menu entry names included after a two-reviewer read by Claude; only agreed, clear errors, not reviewed by native speakers; q4os-i18n carries the same files.
   Checked: msgfmt -c, msgids unchanged, placeholders, tags, accelerators, line breaks. Not checked: on screen (no build, no VM).
   Before / after / reason per string: task record a220 (REPORT.html).
+
+## 4.31.22-a9 - fixes from the general TODO (a224, 2026-12-23)
+
+Tested on 6.11 r2 as an upgrade (.deb), Trinity and Plasma Basic VMs; per item in the commit messages' TODO numbers.
+Not tested: Q4OS 5 / 7 and Quark; a real USB stick (rule 85-q4os-usbstick, tested on an emulated USB 3 disk, no loss
+of speed seen); a real touchpad (simulated one); the weekly job inside a real release upgrade (checked with a held
+dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Trinity has no viewer for them.

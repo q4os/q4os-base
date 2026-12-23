@@ -83,7 +83,7 @@ echo "language installation finished."
 
 #a message if called from desktop instead of from the first login script
 if [ -z "$SYSTEM_INSTALL" ] ; then
-  /opt/trinity/bin/kdialog --icon "message" --title "$(eval_gettext "Language")" --caption "setup" --msgbox "<p>$(eval_gettext "Language <b>\${LANC}</b> has been added to system.")</p><p>$(eval_gettext "Please login again to take changes effect.")</p>"
+  /opt/trinity/bin/kdialog --icon "message" --title "$(eval_gettext "Language")" --caption "setup" --msgbox "<p>$(eval_gettext "Language <b>\${LANC}</b> has been added to system.")</p><p>$(eval_gettext "Please log in again for the changes to take effect.")</p>"
   rm -f "$( xdg-user-dir DESKTOP )/instlq4langpack.desktop"
   rm -f "$HOME/.addlang_ai_01.sh"
 fi

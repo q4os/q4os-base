@@ -1,0 +1,8 @@
+#system-wide defaults of Q4OS; the user's own choices go into the user's kdeglobals
+
+#file manager, right-click menu: "Delete" is shown beside "Move to Trash". A USB stick has no trash,
+#so without it the menu offered no way to delete a file there. It asks before deleting.
+#to hide it again: file manager > Settings > Configure Konqueror > Behavior >
+#"Show 'Delete' context menu entries which bypass the trashcan"
+[KDE]
+ShowDeleteCommand=true

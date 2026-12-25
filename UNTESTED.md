@@ -96,3 +96,10 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
 - 2026-12-24 (a224, TODO 98): Welcome screen for administrators added later. Tested on Q4OS 6 Trinity and Plasma (Wayland): shown at the first and second login once, unticking removes it, a plain user does not get it. Not tested: Plasma X11, LXQt, Q4OS 5 / 7, Quark.
 
 - 2026-12-24 (a224, TODO 84): `webbrowser_tde.sh`, used by the Web Browser icon after tdebase patch 066 (next TDE round). Tested on Q4OS 6 Trinity: the default browser opens, Konqueror when it is missing.
+
+## 4.31.22-a9 - a226, 2026-12-25 (TODO 264, 40)
+
+- Trinity file type video/webm and the system-wide /opt/trinity/share/config/profilerc (KWrite for text/plain):
+  tested on trixie Trinity from the package (upgrade from a5). Not tested: bookworm, Quark, and a user who already
+  chose another program for text files (the user's choice must stay).
+- kmenuedit_q4.sh: tested with the Menu Editor on trixie Trinity.

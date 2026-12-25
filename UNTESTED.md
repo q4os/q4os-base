@@ -114,4 +114,6 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
 - System-wide arkrc (ZIP first, no password question): tested on trixie Trinity from the package, also switching
   the question on again in Ark. Not tested: bookworm, Quark; a user who already has LastExtension in the own arkrc
   keeps the own choice (by design, not run).
-
+- addlanguage sets the country with the language (TODO 260, a225 F3): tested on trixie Trinity with the script copied into
+  the VM: English account + German -> Country=de, 24-hour clock after the next login; Country=cz + French -> stays cz.
+  Not tested: from the built package, bookworm, Quark.

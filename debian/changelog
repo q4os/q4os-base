@@ -78,6 +78,8 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
   * Trinity: no system-wide program choice for text files any more
     (unpublished change of this version): it overrode "Open with > Remember"
     of the user. KWrite as the default needs a change in Trinity itself.
+  * Trinity, right-click > Compress: ZIP is the first offer, not .tar.xz, and
+    the archive is made without the question for a password (TODO 264).
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

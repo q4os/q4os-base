@@ -649,6 +649,13 @@ if [ -n "$SYSTEM_INSTALL" ] ; then
     #re-login
     rm -f /tmp/.swprfl-acndrq-10.tmp
     rm -f /var/lib/q4os/.swprfl-acndrq-10.tmp
+    if pgrep -x sddm > /dev/null 2>&1 ; then
+      #SDDM does not show its login screen again after "loginctl terminate-user", the screen stays black: restart
+      ENDMESSAGE="$ENDMESSAGE<p>$(eval_gettext "Click Ok to reboot your computer now.")</p>"
+      kdialog --icon "message" --title "Q4OS" --caption "setup" --msgbox "$ENDMESSAGE"
+      deinit1 --reboot
+      exit
+    fi
     ENDMESSAGE="$ENDMESSAGE<p>$(eval_gettext "Click OK to get login screen now.")</p>"
     kdialog --icon "message" --title "Q4OS" --caption "setup" --msgbox "$ENDMESSAGE"
     deinit1 --logout

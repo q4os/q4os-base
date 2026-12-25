@@ -66,8 +66,7 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     first login too.
   * Trinity: webbrowser_tde.sh starts the default web browser for the Web
     Browser desktop icon, Konqueror when no other one is set.
-  * Trinity knows .webm videos, and a text file opens in KWrite, not in Kate
-    (TODO 264)
+  * Trinity knows .webm videos (TODO 264).
   * Menu Editor: a shortcut with a quote or a $ in its name is handled too.
   * First start and live session in Turkish, Azerbaijani, Kurdish and Crimean
     Tatar: the package system no longer stays busy until the next restart. No
@@ -76,6 +75,9 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
   * Plasma, first start: when the Desktop Profiler asks for a new login, the
     computer restarts. The login screen of SDDM did not come back and the
     screen stayed black (TODO 257).
+  * Trinity: no system-wide program choice for text files any more
+    (unpublished change of this version): it overrode "Open with > Remember"
+    of the user. KWrite as the default needs a change in Trinity itself.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

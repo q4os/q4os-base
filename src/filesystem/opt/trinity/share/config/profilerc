@@ -1,9 +1,0 @@
-#system-wide default programs of Trinity; a choice the user makes (Open With, File Associations) has priority
-
-#plain text opens in the simple KWrite; Kate has the same rank and took it by chance (TODO 264)
-[text/plain - 1]
-AllowAsDefault=true
-Application=tde-kwrite.desktop
-GenericServiceType=Application
-Preference=2
-ServiceType=text/plain

@@ -30,7 +30,7 @@ kwin_frstcfg () {
 deinit1 () {
   echo "Deinitialization of environment ..."
 
-  pkill --signal SIGCONT qapt_lock.exu
+  LC_ALL=C pkill --signal SIGCONT qapt_lock.exu #LC_ALL: pkill of procps 4 rejects signal names in tr, az, ku, crh locales
 
   if ps -ef | grep -v 'grep' | grep -q 'twin' ; then
     echo "Stopping Twin window manager ..."
@@ -471,14 +471,14 @@ if [ "$SYSTEM_INSTALL" = "live" ] || [ "$SYSTEM_INSTALL" = "classic" ] ; then
     if [ -n "$ADDTDEC" ] && [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "tde-i18n-$ADDTDEC-trinity" )" != "0" ] && [ -z "$( echo "$LANG" | grep 'zh_\|ja_\|ko_\|th_\|ar_\|he_' )" ] ; then
       echo "Language pack is installed already: $ADDTDEC"
     else
-      pkill --signal SIGCONT qapt_lock.exu
+      LC_ALL=C pkill --signal SIGCONT qapt_lock.exu #LC_ALL: pkill of procps 4 rejects signal names in tr, az, ku, crh locales
       dash /usr/share/apps/q4os_system/bin/.addlang_ai_01.sh
       LANG_PACK_FAIL="$?"
     fi
   fi
 fi
 if [ "$SYSTEM_INSTALL" = "preinstall" ] ; then
-  pkill --signal SIGCONT qapt_lock.exu
+  LC_ALL=C pkill --signal SIGCONT qapt_lock.exu #LC_ALL: pkill of procps 4 rejects signal names in tr, az, ku, crh locales
   dash /usr/share/apps/q4os_system/bin/.addlang_ai_02.sh
   LANG_PACK_FAIL="$?"
 fi
@@ -619,7 +619,7 @@ if [ -n "$SYSTEM_INSTALL" ] ; then
   if [ "$WANT_PROFILER" = "1" ] ; then
     if dash /usr/share/apps/q4os_system/bin/tst_dwnl.sh "" "5" ; then
       echo "sw profiler execute .."
-      pkill --signal SIGCONT qapt_lock.exu
+      LC_ALL=C pkill --signal SIGCONT qapt_lock.exu #LC_ALL: pkill of procps 4 rejects signal names in tr, az, ku, crh locales
       HIDE_DECORATION1="1" TDE_DEBUG="1" desktop-profiler #the frontend of the running session (q4os-sw-profiler-common)
       pkill kdialog
     fi

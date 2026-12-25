@@ -34,7 +34,7 @@ fi
 if [ -n "$(cat /proc/cmdline | grep "locales=")" ] ; then
   #localization set via grub options
   if [ "$QDSK_SESSION" = "trinity" ] ; then
-    pkill --signal SIGCONT qapt_lock.exu
+    LC_ALL=C pkill --signal SIGCONT qapt_lock.exu #LC_ALL: pkill of procps 4 rejects signal names in tr, az, ku, crh locales
     dash /usr/share/apps/q4os_system/bin/.addlang_ai_01.sh
     /usr/share/apps/q4os_system/bin/qapt_lock.exu --lock --sig-me &
   fi
@@ -45,7 +45,7 @@ else
   if [ "$CTRYCODE1" != "US" ] && [ "$CTRYCODE1" != "GB" ] && [ "$CTRYCODE1" != "AU" ] ; then
     #show dialog to ask user for a language, preset geoip info if possible
     if [ "$QDSK_SESSION" = "trinity" ] ; then
-      pkill --signal SIGCONT qapt_lock.exu
+      LC_ALL=C pkill --signal SIGCONT qapt_lock.exu #LC_ALL: pkill of procps 4 rejects signal names in tr, az, ku, crh locales
       SHOW_KD1="no" dash /usr/share/apps/q4os_system/bin/.addlang_ai_02.sh "" "$CTRYCODE1"
       /usr/share/apps/q4os_system/bin/qapt_lock.exu --lock --sig-me &
     elif [ "$QDSK_SESSION" = "plasma" ] ; then

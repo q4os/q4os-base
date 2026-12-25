@@ -99,7 +99,19 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
 
 ## 4.31.22-a9 - a226, 2026-12-25 (TODO 264, 40)
 
-- Trinity file type video/webm and the system-wide /opt/trinity/share/config/profilerc (KWrite for text/plain):
-  tested on trixie Trinity from the package (upgrade from a5). Not tested: bookworm, Quark, and a user who already
-  chose another program for text files (the user's choice must stay).
+- Trinity file type video/webm: tested on trixie Trinity from the package (upgrade from a5). Not tested: bookworm,
+  Quark. (The system-wide profilerc with KWrite for text/plain of this entry was taken out again in a229: it
+  overrode the user's "Open with > Remember".)
 - kmenuedit_q4.sh: tested with the Menu Editor on trixie Trinity.
+
+## 4.31.22-a9 - a229, 2026-12-25 (TODO 257, 264; a225 F98, F99)
+
+- LC_ALL=C pkill for the apt lock (85frstrun.sh, livemedia_localization.sh): the command line tested on trixie under
+  tr_TR.UTF-8 (fails without, works with LC_ALL=C). Not tested: a whole first start in Turkish from an install medium.
+- First start with SDDM ends with a restart: tested on trixie Plasma (Wayland) with the installer's first-login state
+  recreated by hand and the Profiler's "log in again" request planted: old package black screen, new package restart
+  and desktop. Not tested: a real offline install from the live medium, Quark, forky.
+- System-wide arkrc (ZIP first, no password question): tested on trixie Trinity from the package, also switching
+  the question on again in Ark. Not tested: bookworm, Quark; a user who already has LastExtension in the own arkrc
+  keeps the own choice (by design, not run).
+

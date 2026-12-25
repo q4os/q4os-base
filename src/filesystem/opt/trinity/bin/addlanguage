@@ -38,8 +38,10 @@ LOCC="$( echo "$WKVAR01" | awk -F';' '{ print $2 }' )"
 TDEC="$( echo "$WKVAR01" | awk -F';' '{ print $3 }' )"
 [ -n "$LOCC" ] || exit 1
 echo "Locale selected: \"$LOCC\""
-KGLC="$( dash $QBIN/dowqi18.sh --print-tdecode "$LOCC" | grep "^Kdeglobals_Language_Code: " | awk -F': ' '{ print $2 }' )"
+TDECODES="$( dash $QBIN/dowqi18.sh --print-tdecode "$LOCC" )"
+KGLC="$( echo "$TDECODES" | grep "^Kdeglobals_Language_Code: " | awk -F': ' '{ print $2 }' )"
 KGLC="${KGLC:-en_US}"
+KGCC="$( echo "$TDECODES" | grep "^Kdeglobals_Country_Code: " | awk -F': ' '{ print $2 }' )"
 KDGLF="$HOME/.trinity/share/config/kdeglobals"
 WASLANG="$( print_syslang );$( kreadcfgpm --file "$KDGLF" --group "Locale" --key "Language" )"
 
@@ -73,6 +75,14 @@ if [ -n "$TDEC" ] && [ "$( dash $QBIN/print_package_version.sh "tde-i18n-$TDEC-t
 fi
 
 kwrtcfgpm --file "$KDGLF" --group "Locale" --key "Language" "$KGLC"
+#the country too, while it is still the one of an English installation: the clock and the dates follow the new
+#language. A country chosen in the Control panel is kept
+WASCTRY="$( kreadcfgpm --file "$KDGLF" --group "Locale" --key "Country" )"
+if [ -n "$KGCC" ] && [ "$KGCC" != "us" ] && [ -f "/opt/trinity/share/locale/l10n/$KGCC/entry.desktop" ] ; then
+  if [ -z "$WASCTRY" ] || [ "$WASCTRY" = "us" ] || [ "$WASCTRY" = "C" ] ; then
+    kwrtcfgpm --file "$KDGLF" --group "Locale" --key "Country" "$KGCC"
+  fi
+fi
 
 if [ "$WASLANG" = "$LOCC;$KGLC" ] && [ -z "$PCKINST" ] ; then
   echo "Language already set, nothing to do."

@@ -117,3 +117,6 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
 - addlanguage sets the country with the language (TODO 260, a225 F3): tested on trixie Trinity with the script copied into
   the VM: English account + German -> Country=de, 24-hour clock after the next login; Country=cz + French -> stays cz.
   Not tested: from the built package, bookworm, Quark.
+- "Delete" in the Trinity right-click menu (TODO 274, a225 F29; new /opt/trinity/share/config/kdeglobals): tested on trixie
+  Trinity from the built package: on a FAT USB stick the entry is there and asks before deleting, the home folder has both
+  entries, a user's own ShowDeleteCommand=false hides it again. Not tested: bookworm, Quark, Dolphin (Trinity).

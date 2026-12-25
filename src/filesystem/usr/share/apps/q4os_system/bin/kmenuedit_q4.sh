@@ -14,7 +14,7 @@ parse_desktop_files () {
     sleep 6
 #    echo "--------------Sleep done-------------"
 #    find . -type f -follow -iname "*.desktop" -exec sh -c 'echo Processing: "{}" ; sed -i "s/.*Categories=.*/#Categories=None/g" "{}"' \;
-    find . -type f -follow -iname "*.desktop" -exec sh -c 'sed -i "s/.*Categories=.*/#Categories=None/g" "{}"' \;
+    find . -type f -follow -iname "*.desktop" -exec sed -i "s/.*Categories=.*/#Categories=None/g" {} \;
   done
 
   tdebuildsycoca

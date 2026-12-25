@@ -68,6 +68,7 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     Browser desktop icon, Konqueror when no other one is set.
   * Trinity knows .webm videos, and a text file opens in KWrite, not in Kate
     (TODO 264)
+  * Menu Editor: a shortcut with a quote or a $ in its name is handled too.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

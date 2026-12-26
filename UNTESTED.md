@@ -129,3 +129,11 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
   Trinity repository "not allowed"; after, no repository is refused, both files as expected. The Firefox line was
   tested as a file put there by hand, and its two forms with "q4os.org" in place of the PPA (the old form gives
   "o=...,a=" and does not match). Not tested: a Quark system, Q4OS 5, a real automatic update of a Trinity package.
+
+- 2026-12-26 (a229, a225 F118; 4.31.22-a9): generate_locale.sh --set moves the LC_* lines of /etc/default/locale that name
+  the old LANG to the new locale. Tested on Q4OS 6 Trinity with the built package: American formats + Install New Language
+  > German through the window -> all nine LC_* lines de_DE, after a restart the session has them, LibreOffice makes an A4
+  page (US Letter with the old state), "date" is German. Formats of another country (cs_CZ) kept, no LC_* lines -> none
+  added, mixed and quoted lines, generate without --set, a refused name: as designed. Not repaired: a PC that already has
+  the new LANG with American LC_* lines from the old tool. Not tested: the first-login language script (.addlang_ai_02.sh)
+  and the Windows installer hook, which call the same --set; Q4OS 5, Quark.

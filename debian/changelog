@@ -95,6 +95,9 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     (dates, paper size, measurement in /etc/default/locale) follow the new
     one; after an English install LibreOffice kept "US Letter". Formats of
     another country, chosen in the installer, stay.
+  * Plasma: music files open in Strawberry, the music player of the Desktop
+    profile, not in the video player (/etc/xdg/kde-mimeapps.list, audio types
+    only; TODO 271, a225 F39)
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

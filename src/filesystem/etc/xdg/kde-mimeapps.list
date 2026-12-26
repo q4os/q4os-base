@@ -1,0 +1,26 @@
+# Q4OS: on Plasma, music files open in the music player of the Desktop profile (Strawberry).
+# A program that is not installed is skipped; the choice a user makes in the settings comes first.
+[Default Applications]
+audio/aac=org.strawberrymusicplayer.strawberry.desktop;
+audio/flac=org.strawberrymusicplayer.strawberry.desktop;
+audio/mp4=org.strawberrymusicplayer.strawberry.desktop;
+audio/mpeg=org.strawberrymusicplayer.strawberry.desktop;
+audio/mpegurl=org.strawberrymusicplayer.strawberry.desktop;
+audio/ogg=org.strawberrymusicplayer.strawberry.desktop;
+audio/vnd.rn-realaudio=org.strawberrymusicplayer.strawberry.desktop;
+audio/vorbis=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-ape=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-flac=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-mp3=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-mpeg=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-mpegurl=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-ms-wma=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-musepack=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-oggflac=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-pn-realaudio=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-scpls=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-speex=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-vorbis=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-vorbis+ogg=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-wav=org.strawberrymusicplayer.strawberry.desktop;
+audio/x-wavpack=org.strawberrymusicplayer.strawberry.desktop;

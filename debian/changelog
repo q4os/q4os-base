@@ -102,6 +102,10 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
     packages of the installed programs (spell checker, LibreOffice,
     Thunderbird, Firefox) for a chosen language and opens Region & Language,
     where the language of the desktop is set (a225 F96)
+  * A graphical login on a full disk no longer ends without a word: a window
+    says "The disk is full. The desktop may not start. You need to free some
+    disk space." (/etc/profile.d/q4os_diskfull.sh, shown when less than 1 MB
+    is free in the home folder; a225 F134)
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

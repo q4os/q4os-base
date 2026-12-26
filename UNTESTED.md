@@ -152,3 +152,17 @@ from the German session; no route - "Unable to update" message, nothing installe
 Not tested: KDE's page clicked through by hand, an account outside the sudo group, firefox / firefox-esr language
 packages, a Trinity session (the entry must not show there), a PC with Trinity's kdialog installed (the chooser then
 uses it), CJK languages, Q4OS 5 (kcmshell6 / Plasma 5), Quark.
+
+## Full disk: the graphical login says why (a225 F134) - 4.31.22-a9
+New file /etc/profile.d/q4os_diskfull.sh (not a conffile): read by every login shell; with an X display, outside a
+running desktop session, not for root, and with less than 1 MB free in the home folder it shows an xmessage window
+"The disk is full. The desktop may not start. You need to free some disk space." (English only; it closes by itself
+after 5 minutes). Cause of the silent return to the login screen: Debian's /etc/X11/Xsession runs with "set -e" and
+its first log line cannot be written - not changed here.
+Tested 2026-12-27 on Q4OS 6 Trinity (VM, file copied in, then the built deb): 0 kB free - the window appears, after OK
+the login returns to the login screen (once the desktop started: the log file still had room); 600 kB free - window,
+then the desktop starts; 700 MB and 21 GB free - no window, desktop as before; login shells of the user and of root
+from a console - unchanged; dash and bash with "set -eu" - no error.
+Not covered and not tested: Q4OS 5 and Quark 24.04, where /tmp is on the disk and the login manager cannot write the
+X access file either, so no window can open (the tester's case, Q4OS 5.10); Plasma (Wayland sessions have no X display
+at that point; SDDM X11 sessions not tried); a remote X login; translations.

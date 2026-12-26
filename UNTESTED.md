@@ -120,3 +120,12 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
 - "Delete" in the Trinity right-click menu (TODO 274, a225 F29; new /opt/trinity/share/config/kdeglobals): tested on trixie
   Trinity from the built package: on a FAT USB stick the entry is there and asks before deleting, the home folder has both
   entries, a user's own ShowDeleteCommand=false hides it again. Not tested: bookworm, Quark, Dolphin (Trinity).
+
+- 2026-12-26 (a229, a225 F104; 4.31.22-a9): postinst step for systems that come from a version before 4.31.22-a9:
+  in /etc/apt/apt.conf.d/51unattended-upgrades-q4ossys the installer's line "o=q4os.org,n=<suite>-cn" becomes
+  "o=q4os.org" (as new installs write it, TODO 247); on Quark the content of 51mozillateamppa is replaced by an
+  Origins-Pattern line when it is exactly the line of the live media. Tested on Q4OS 6 Trinity, upgrade from the
+  public 4.31.22-a5 in the automatic mode without "all repositories": before, unattended-upgrade -d marks the
+  Trinity repository "not allowed"; after, no repository is refused, both files as expected. The Firefox line was
+  tested as a file put there by hand, and its two forms with "q4os.org" in place of the PPA (the old form gives
+  "o=...,a=" and does not match). Not tested: a Quark system, Q4OS 5, a real automatic update of a Trinity package.

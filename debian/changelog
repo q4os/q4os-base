@@ -87,6 +87,10 @@ q4os-base (4.31.22-a9) UNRELEASED; urgency=medium
   * Trinity file manager: the right-click menu has "Delete" beside "Move to
     Trash"; on a USB stick, which has no trash, the menu offered no way to
     delete a file (TODO 274).
+  * Automatic updates on systems installed earlier: the built-in list covers
+    every Q4OS repository, as on new installs; it named the main suite only,
+    so the Trinity desktop got no automatic updates. Quark: the line for the
+    Firefox repository is corrected, it never matched.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 23 Dec 2026 14:33:46 +0100
 

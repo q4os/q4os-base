@@ -441,6 +441,24 @@ case "$1" in
     fi
   fi
 
+  if is_greater_then_former "4.31.22-a9" ; then
+    #Automatic updates: the built-in list named only the main Q4OS suite, so a PC in the automatic mode got no updates
+    #from the other Q4OS repositories, Trinity above all. The installer writes "o=q4os.org" since 2026-12 (TODO 247);
+    #this does the same on systems installed before. Only the installer's own line is replaced, as it wrote it.
+    FILEA="/etc/apt/apt.conf.d/51unattended-upgrades-q4ossys"
+    if [ -f "$FILEA" ] && grep -q '^ "o=q4os\.org,n=[a-z0-9-]*-cn";$' "$FILEA" ; then
+      echo "Automatic updates: adding the other Q4OS repositories ..."
+      sed -i 's@^ "o=q4os\.org,n=[a-z0-9-]*-cn";$@ "o=q4os.org";@' "$FILEA"
+    fi
+    #Quark: the line the live media wrote for the Firefox repository never matched, unattended-upgrades reads it as
+    #"o=LP-PPA-mozillateam,a=" (an empty archive name)
+    FILEA="/etc/apt/apt.conf.d/51mozillateamppa"
+    if [ -f "$FILEA" ] && [ "$( cat "$FILEA" )" = 'Unattended-Upgrade::Allowed-Origins:: "LP-PPA-mozillateam:";' ] ; then
+      echo 'Unattended-Upgrade::Origins-Pattern:: "o=LP-PPA-mozillateam";' > "$FILEA"
+    fi
+    unset FILEA
+  fi
+
   set -e
   echo "[FX] Fixes end."
 #--------------- fixes end --------------------------------------

@@ -137,3 +137,8 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
   added, mixed and quoted lines, generate without --set, a refused name: as designed. Not repaired: a PC that already has
   the new LANG with American LC_* lines from the old tool. Not tested: the first-login language script (.addlang_ai_02.sh)
   and the Windows installer hook, which call the same --set; Q4OS 5, Quark.
+
+## Plasma: music files open in Strawberry (TODO 271, a225 F39) - 4.31.22-a9
+New /etc/xdg/kde-mimeapps.list, audio types only. Tested 2026-12-26 on Q4OS 6 Plasma, Desktop profile, with the
+built deb: mp3 and wav open Strawberry (before: SMPlayer), a video file still opens SMPlayer, a user's own choice
+wins, without Strawberry the file falls back to SMPlayer. Not tested: Q4OS 5, Quark, upgrade from the public media.

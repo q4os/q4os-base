@@ -142,3 +142,13 @@ dpkg lock: gives up after 60 s); .heic pictures only get their type and icon, Tr
 New /etc/xdg/kde-mimeapps.list, audio types only. Tested 2026-12-26 on Q4OS 6 Plasma, Desktop profile, with the
 built deb: mp3 and wav open Strawberry (before: SMPlayer), a video file still opens SMPlayer, a user's own choice
 wins, without Strawberry the file falls back to SMPlayer. Not tested: Q4OS 5, Quark, upgrade from the public media.
+
+## Plasma: Install New Language (a225 F96) - 4.31.22-a9
+New addlanguage_plasma.sh + /usr/share/applications/q4os-addlanguage.desktop (OnlyShowIn=KDE). Tested 2026-12-26 on
+Q4OS 6 Plasma Desktop (English install) with the built package: start-menu entry found, German chosen - libreoffice-
+l10n-de, libreoffice-help-de, thunderbird-l10n-de installed, message, Region & Language opens; with German set there
+(for the test written into plasma-localerc by hand, locale generated) LibreOffice is German after the restart; Czech
+from the German session; no route - "Unable to update" message, nothing installed; Cancel in the chooser ends it.
+Not tested: KDE's page clicked through by hand, an account outside the sudo group, firefox / firefox-esr language
+packages, a Trinity session (the entry must not show there), a PC with Trinity's kdialog installed (the chooser then
+uses it), CJK languages, Q4OS 5 (kcmshell6 / Plasma 5), Quark.

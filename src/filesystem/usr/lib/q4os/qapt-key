@@ -1,0 +1,13 @@
+#!/bin/sh
+
+#todo: solve keyring in the tmpsetup repositories by adding "signed-by=/tmp/_subst_tmpdir_name_/tmpsetup-key1.gpg"
+#afterwards remove this code completely
+
+if [ "$1" = "del_tmpsetup_key" ] ; then
+  rm -f /etc/apt/trusted.gpg.d/tmpsetup-key*.gpg
+  exit
+fi
+
+#the former "add <file>" action is gone: q4os-setup dearmors the keys itself and no published package
+#calls it; it wrote the key into the current directory as root and gave the file to the calling user
+exit "10"

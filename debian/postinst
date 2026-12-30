@@ -1,0 +1,519 @@
+#! /bin/sh
+# postinst script for q4os-base
+#
+# see: dh_installdeb(1)
+
+set -e
+
+# summary of how this script can be called:
+#        * <postinst> `configure' <most-recently-configured-version>
+#        * <old-postinst> `abort-upgrade' <new version>
+#        * <conflictor's-postinst> `abort-remove' `in-favour' <package>
+#          <new-version>
+#        * <deconfigured's-postinst> `abort-deconfigure' `in-favour'
+#          <failed-install-package> <version> `removing'
+#          <conflicting-package> <version>
+# for details, see http://www.debian.org/doc/debian-policy/ or
+# the debian-policy package
+#
+
+case "$1" in
+    configure)
+
+        SSTAMPF1="/var/lib/dpkg/.q4os-base_install_aptstmp.stamp"
+        if [ ! -f $SSTAMPF1 ] ; then
+         echo "Looks like an upgrade ...."
+         #take some steps here
+        else
+         # echo "Looks like a new q4os-base installation ...."
+         #take some steps here
+         ( rm -f $SSTAMPF1 ) && true
+        fi
+
+#         Q4OSVERSION="$( get-q4os-version )" && true
+#         if [ "$?" != "0" ] ; then
+#          echo "No Q4OS version, exiting."
+#          exit 0
+#         fi
+#         echo "Current Q4OS version: ($Q4OSVERSION)"
+
+        if [ -z "$2" ] ; then
+         echo "This seems to be a new q4os-base installation as no preceding version given."
+         echo "Postinst script completed."
+         exit 0
+        fi
+
+        QBVER_FORMER="$2"
+        QBVER_FIRST="$( kreadcfgpm --file "/etc/q4os/q4base.conf" --group "OnInstall" --key "q4osbase_version" )" && true
+        if [ -z "$QBVER_FIRST" ] ; then
+         QBVER_FIRST="0"
+        fi
+        echo "q4os-base version first:  ($QBVER_FIRST)"
+        echo "q4os-base version former: ($QBVER_FORMER)"
+        # echo "q4os-base version new :   ($QBVER_NEW)"
+
+        QAPDISTR_SCR="$( dash /usr/share/apps/q4os_system/bin/print_qaptdistr.sh )" && true
+        FUSRNAME="$( dash /usr/share/apps/q4os_system/bin/get_first_user.sh --name )" && true
+        echo "Distro: [$QAPDISTR_SCR]"
+        echo "First user: [$FUSRNAME]"
+
+#--------------- fixes --------------------------------------
+  echo "[FX] Fixes start."
+  set +e #do not exit this script on error
+
+  #function
+  is_greater_then_former () {
+    if [ -z "$QBVER_FORMER" ] ; then
+      return 1
+    fi
+    local ISGREATER
+    local QBVER_TOCOMPARE="$1"
+    unset ISGREATER
+    if dpkg --compare-versions "$QBVER_TOCOMPARE" gt "$QBVER_FORMER" ; then
+      echo "[FX] Checking diffs ($QBVER_TOCOMPARE)."
+      return 0
+    fi
+    # echo "[FX] False. q4os-base version ($QBVER_TOCOMPARE) is not greater then the previous version."
+    return 1
+  }
+
+  if is_greater_then_former "4.0.0-a1" ; then
+    if [ "$QAPDISTR_SCR" = "bullseye" ] ; then
+      dash /var/lib/q4os/fixes/fix_002_reposrmv.sh
+    fi
+  fi
+
+  if is_greater_then_former "4.2.2-a1" ; then
+    echo "Fixing hplip configuration ..."
+    kwrtcfgpm --file "/home/$FUSRNAME/.hplip/hplip.conf" --group "authentication" --key "su_sudo" "sudo"
+    chmod a+r /home/$FUSRNAME/.hplip/hplip.conf
+    chown -R $FUSRNAME:$FUSRNAME /home/$FUSRNAME/.hplip/
+  fi
+
+  if is_greater_then_former "4.2.3-a1" ; then
+    echo "Marking packages ..."
+    apt-mark manual print-manager plasma-discover q4os-debonaire-plasma-theme plasma-browser-integration 2>/dev/null
+  fi
+
+  if is_greater_then_former "4.5.2-a1" ; then
+    #fixing a few debian bugs, preconfigure debconf for dpkg to work in noninteractive mode
+    if [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "grub-pc" )" != "0" ] ; then
+      if [ -z "$( debconf-show grub-pc | grep "grub-pc/install_devices:" | awk -F': ' '{ print $2 }' | tr -d '\n' | tr -d ' ' )" ] ; then
+        echo "Preconfiguring grub-pc ..."
+        echo "set grub-pc/install_devices_empty true" | debconf-communicate -f noninteractive > /dev/null
+      fi
+    fi
+    if [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "shim-signed-common" )" != "0" ] ; then
+      echo "Preconfiguring shim-signed-common ..."
+      echo "set shim/disable_secureboot false" | debconf-communicate -f noninteractive > /dev/null
+      echo "set shim/enable_secureboot true" | debconf-communicate -f noninteractive > /dev/null
+    fi
+  fi
+
+  if is_greater_then_former "4.5.3-a1" ; then
+    echo "Checking repositories ..."
+    for REPO_FL1 in /etc/apt/sources.list.d/*.list ; do
+      echo " $REPO_FL1"
+      sed -i 's/qextrepo buster-/qextrepo bullseye-/' $REPO_FL1
+    done
+  fi
+
+  if is_greater_then_former "4.6.1-a2" ; then
+    echo "Applying fix for X2Go ..."
+    mkdir -p /usr/local/bin/
+    rm -f /usr/local/bin/starttrinity
+    echo '#!/bin/sh' > /usr/local/bin/starttrinity
+    echo '/opt/trinity/bin/starttde' >> /usr/local/bin/starttrinity
+    chmod a+x /usr/local/bin/starttrinity
+    rm -f /usr/local/bin/startkde
+    echo '#!/bin/sh' > /usr/local/bin/startkde
+    echo '/usr/bin/startplasma-x11' >> /usr/local/bin/startkde
+    chmod a+x /usr/local/bin/startkde
+  fi
+
+  if is_greater_then_former "4.6.2-a1" ; then
+    if [ -d "/root/.config/gtk-3.0" ] ; then
+      echo "Fixing root GTK3 themes ..."
+      mv /root/.config/gtk-3.0 /root/.config/.gtk-3.0.q4fx
+    fi
+  fi
+
+  if is_greater_then_former "4.6.3-a1" ; then
+    if [ -f "/etc/apt/sources.list.d/20_debian.list" ] ; then
+      echo "Fixing Debian sources ..."
+      sed -i 's@#deb http://security.debian.org/debian-security/ bullseye/updates@deb http://security.debian.org/debian-security/ bullseye-security@' /etc/apt/sources.list.d/20_debian.list
+      sed -i 's@##deb-src http://security.debian.org/debian-security/ bullseye/updates@##deb-src http://security.debian.org/debian-security/ bullseye-security@' /etc/apt/sources.list.d/20_debian.list
+    fi
+    if [ -f "/home/$FUSRNAME/.xsettingsd" ] ; then
+      echo "Fixing Xsettings daemon ..."
+      sudo -n -u $FUSRNAME mkdir -p /home/$FUSRNAME/.configtde/xsettingsd/
+      sudo -n -u $FUSRNAME mv /home/$FUSRNAME/.xsettingsd /home/$FUSRNAME/.configtde/xsettingsd/xsettingsd.conf
+      chown -R $FUSRNAME:$FUSRNAME /home/$FUSRNAME/.configtde/xsettingsd/
+    fi
+  fi
+
+  if is_greater_then_former "4.7.1-a3" ; then
+    #for logname command to work with tdm, it's needed for mx-packageinstaller to work too
+    if [ -f "/etc/pam.d/tdm-trinity" ] && [ -z "$( grep "pam_loginuid.so" /etc/pam.d/tdm-trinity | grep -v "^#" )" ] ; then
+      echo 'session    optional     pam_loginuid.so' >> /etc/pam.d/tdm-trinity
+    fi
+    if [ -f "/etc/pam.d/tdm-trinity-np" ] && [ -z "$( grep "pam_loginuid.so" /etc/pam.d/tdm-trinity-np | grep -v "^#" )" ] ; then
+      echo 'session    optional     pam_loginuid.so' >> /etc/pam.d/tdm-trinity-np
+    fi
+  fi
+
+  if is_greater_then_former "4.8.1-a1" ; then
+    ( dash /var/lib/q4os/fixes/fix_005_tde11upg.sh 2>&1 ) | tee /tmp/.qapttdeupgrade.log
+    ( dash /usr/share/apps/q4os_system/bin/qapt_tde-upg.sh "4.8.1-a1" "4:14.0.11" "true" 2>&1 ) >> /tmp/.qapttdeupgrade.log &
+  fi
+
+  if is_greater_then_former "4.9.1-a1" ; then
+    echo "Removing obsolete mimetype definitions ..."
+    rm -f /usr/share/applications/q4os-mt-installerqsi.desktop
+    rm -f /usr/share/applications/q4os-mt-q4osexecscript.desktop
+    update-mime-database /usr/share/mime/
+    update-desktop-database /usr/share/applications/
+  fi
+
+  if is_greater_then_former "4.9.1-a2" ; then
+    if [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "google-chrome-stable" )" != "0" ] && [ -f "/etc/apt/sources.list.d/dvpck_q4os-chrome.list" ] && [ ! -f "/etc/apt/sources.list.d/google-chrome.list" ] ; then
+      echo "Fixing Chrome sources ..."
+      echo 'deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main' > /etc/apt/sources.list.d/google-chrome.list
+    fi
+  fi
+
+  if is_greater_then_former "4.9.2-a1" ; then
+    if ! q4hw-info --vboxguest 1>/dev/null ; then
+      echo "Marking needless packages ..."
+      apt-mark auto q4os-vboxgutils virtualbox-guest-* 2>/dev/null 1>/dev/null
+    fi
+  fi
+
+  if is_greater_then_former "4.9.3-a1" ; then
+    TDMRCFL="/etc/trinity/tdm/tdmrc"
+    if [ -f "$TDMRCFL" ] && [ -z "$( cat "$TDMRCFL" | grep "^ServerAttempts=" )" ] ; then
+      #workaround: no xorg after q4os install - fixed with plymouth setup, see https://sourceforge.net/p/q4os/tickets/185/
+      echo "Applying fix for TDM ..."
+      /opt/trinity/bin/kwriteconfig --file "$TDMRCFL" --group "X-:0-Core" --key "ServerAttempts" "5"
+      /opt/trinity/bin/kwriteconfig --file "$TDMRCFL" --group "X-:0-Core" --key "OpenDelay" "3"
+      # /opt/trinity/bin/kwriteconfig --file "$TDMRCFL" --group "X-:0-Core" --key "ServerTimeout" "60"
+      chmod a+r $TDMRCFL
+    fi
+  fi
+
+  if is_greater_then_former "4.10.1-a1" ; then
+    echo "Updating keyrings .."
+    export APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE="1"
+    rm -f /etc/apt/trusted.gpg.d/opera.archive.key.2019.gpg
+    apt-key del "ABDC4346" #opera.archive.key.2019, expired
+    apt-key del "0D811D58" #spotify key, expired
+    apt-key del "B69735B2" #vivaldi key, expired
+    rm -f /etc/apt/trusted.gpg.d/q4osaptkey1-krk.gpg
+    apt-key del "E2E6A0B3" #q4os key, move to trusted.d dir
+    gpg --yes --dearmor -o /etc/apt/trusted.gpg.d/q4osaptkey1-krk.gpg /usr/share/apps/q4os_system/q4p_keyring/q4a-q4os.pub
+    if [ -n "$( cat /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null | grep "^deb" | grep "anydesk" )" ] ; then
+      echo "Fixing Anydesk keyring .."
+      apt-key add /usr/share/apps/q4os_system/q4p_keyring/q4a-anydesk.pub
+    fi
+    if [ -n "$( cat /etc/apt/sources.list /etc/apt/sources.list.d/*.list 2>/dev/null | grep "^deb" | grep "spotify" )" ] ; then
+      echo "Fixing Spotify keyring .."
+      apt-key add /usr/share/apps/q4os_system/q4p_keyring/q4a-spotify.pub
+    fi
+    unset APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE
+  fi
+
+  if is_greater_then_former "4.10.3-a1" ; then
+    if [ "$QAPDISTR_SCR" = "bullseye" ] ; then
+      ( dash /usr/share/apps/q4os_system/bin/qapt_tde-upg.sh "4.10.3-a1" "4:14.0.12" "true" 2>&1 ) >> /tmp/.qapttdeupgrade.log &
+    fi
+  fi
+
+  if is_greater_then_former "4.11.2-a1" ; then
+    if [ "$QAPDISTR_SCR" = "jammy" ] ; then
+      echo "Disabling release upgrades .."
+      dash /usr/share/apps/q4os_system/bin/disable_release_upgrades.sh
+    fi
+  fi
+
+  if is_greater_then_former "4.11.3-a1" ; then
+    if [ "$QAPDISTR_SCR" = "bullseye" ] ; then
+      if dpkg --compare-versions "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "firefox" )" gt "0" ; then
+        echo "Running script to check and possibly upgrade Firefox release ..."
+        ( dash /var/lib/q4os/fixes/fix_006_ff109upg.sh 2>&1 ) >> /tmp/.ff109upgrade.log &
+      fi
+    fi
+  fi
+
+  if is_greater_then_former "4.12.1-a1" ; then
+    kwrtcfgpm --file "/etc/q4os/q4base.conf" --group "General" --key "xdgcfghome_plasma" ".configkde"
+    kwrtcfgpm --file "/etc/q4os/q4base.conf" --group "General" --key "xdgcfghome_trinity" ".configtde"
+    kwrtcfgpm --file "/etc/q4os/q4base.conf" --group "General" --key "tdehome_plasma" ".configkde/trinity"
+  fi
+
+  if is_greater_then_former "4.13.1-a1" ; then
+    echo "Handling systemd services .."
+    if systemctl is-enabled q4os_first_boot.service 1>/dev/null ; then
+      systemctl disable q4os_first_boot.service
+      systemctl enable q4os_first_boot.service
+    fi
+    systemctl enable on_boot.service
+    systemctl --global enable populate_homedir.service
+  fi
+
+  if is_greater_then_former "4.13.4-a1" ; then
+    if [ "$QAPDISTR_SCR" = "jammy" ] ; then
+      if [ -f "/etc/apt/sources.list.d/12_qtde.list" ] && [ -f "/opt/trinity/bin/tdm" ] ; then
+        echo "Fixing Quarkos sources ..."
+        sed -i 's@qubuntu.org/quarktde jammy basic$@qubuntu.org/quarktde jammy main@' /etc/apt/sources.list.d/12_qtde.list
+      fi
+      ( dash /usr/share/apps/q4os_system/bin/qapt_tde-upg.sh "4.13.4-a1" "4:14.1.1" "true" 2>&1 ) >> /tmp/.qapttdeupgrade.log &
+    fi
+  fi
+
+  if is_greater_then_former "4.16.1-a1" ; then
+    rm -f /etc/apt/preferences.d/pin80-quark
+    if [ "$QAPDISTR_SCR" = "jammy" ] || [ "$QAPDISTR_SCR" = "bookworm" ] ; then
+      ( dash /usr/share/apps/q4os_system/bin/qapt_tde-upg.sh "4.13.4-a1" "4:14.1.1" "true" 2>&1 ) >> /tmp/.qapttdeupgrade.log &
+    fi
+  fi
+
+  if is_greater_then_former "4.18.1-a1" ; then
+    if [ "$QAPDISTR_SCR" = "jammy" ] ; then
+      echo "Fixing Quarkos apt sources ..."
+      if [ -f "/etc/apt/preferences.d/pin80-quark" ] ; then
+        # echo " /etc/apt/preferences.d/pin80-quark"
+        sed -i "s@qubuntu.org@q4os.org@" /etc/apt/preferences.d/pin80-quark
+      fi
+      if [ -f "/etc/apt/sources.list" ] ; then
+        # echo " /etc/apt/sources.list"
+        sed -i "s@qubuntu.org@q4os.org@" /etc/apt/sources.list
+      fi
+      for REPOFL1 in /etc/apt/sources.list.d/*.list ; do
+        # echo " $REPOFL1"
+        sed -i "s@qubuntu.org@q4os.org@" $REPOFL1
+      done
+    fi
+  fi
+
+  if is_greater_then_former "4.19.4-a2" ; then
+    if [ "$QAPDISTR_SCR" = "noble" ] ; then
+      echo "Amending Ubuntu defaults ..."
+      KDESDDMCG1="/etc/sddm.conf.d/kde_settings.conf"
+      if [ -z "$( kreadcfgpm --file "$KDESDDMCG1" --group "Theme" --key "Current" )" ] ; then
+        mkdir -p /etc/sddm.conf.d/
+        kwrtcfgpm --file "$KDESDDMCG1" --group "Theme" --key "Current" "breeze"
+        chmod a+r $KDESDDMCG1
+      fi
+      kwrtcfgpm --file "/etc/xdg/plasma-welcomerc" --group "General" --key "ShouldShow" "false" #don't run plasma-welcome wizzard
+      chmod a+r /etc/xdg/plasma-welcomerc
+    fi
+  fi
+
+  if is_greater_then_former "4.25.5-a2" ; then
+    if [ "$QAPDISTR_SCR" = "noble" ] ; then
+      if [ "$(md5sum /etc/apt/sources.list.d/mozillateam-ubuntu-ppa-noble.sources | awk '{ print $1 }')" = "9d5c9476f7f23ffdd07063f140dfa14c" ] ; then
+        echo "Restore Firefox repository for Quarkos Noble ..."
+        rm -f /etc/apt/sources.list.d/mozillateam-ubuntu-ppa-noble.sources
+        tar -x -C /etc/apt/sources.list.d -f /var/lib/q4os/fixes/fix_007_mozrepo.tar.gz
+        rm -f /etc/apt/apt.conf.d/99weakkey-warning
+      fi
+    fi
+  fi
+
+  if is_greater_then_former "4.27.1-a1" ; then
+    if [ "$QAPDISTR_SCR" = "trixie" ] && [ -f "/usr/bin/startplasma-wayland" ] ; then
+      echo "Confiugring sudo group ..."
+      rm -f /etc/sudoers.d/90_sudo_tmp01
+    fi
+  fi
+
+  if is_greater_then_former "4.30.1-a1" ; then
+    if [ "$QAPDISTR_SCR" = "resolute" ] || [ "$QAPDISTR_SCR" = "noble" ] || [ "$QAPDISTR_SCR" = "jammy" ] ; then
+      FILE1="/etc/apt/preferences.d/pin50-mozillateamppa"
+      if [ -f "$FILE1" ] && [ "$(md5sum "$FILE1" | awk '{ print $1 }')" = "a70790bd1d2e1c33f517b2dc2ff5c9af" ] ; then
+        echo "Fix Mozilla repository pinning for Quarkos ..."
+        cp /var/lib/q4os/fixes/fix_008_pin50-mozillateamppa "$FILE1"
+      fi
+      unset FILE1
+    fi
+  fi
+
+  if is_greater_then_former "4.30.1-a3" ; then
+    #Updates the 2011-CA-only shim in EFI/DebianBoot of loop installs made by the Windows installer before 2026-06-04
+    #(the Microsoft 2011 UEFI CA expires in June 2026); efi_fallback_boot.sh below copies from that dir.
+    FILEA="/var/lib/q4os/fixes/fix_009_efi_chnld_signed.tgz"
+    FILEB="/boot/efi/EFI/DebianBoot/shimx64.efi"
+    if [ -f "$FILEA" ] && [ -f "$FILEB" ] && [ "$(md5sum "$FILEB" | awk '{ print $1 }')" = "21c1cef8f2d2b69c6d2ef019f23a1a7a" ] ; then
+      echo "Fixing secure boot certificates (062026) ..."
+      tar -x -C "/boot/efi/EFI/DebianBoot" -f $FILEA
+    fi
+    unset FILEB
+    unset FILEA
+  fi
+
+  if is_greater_then_former "4.31.1-a1" ; then
+    if [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "unattended-upgrades" )" != "0" ] ; then
+      #marking as manually installed, prep for removal from recommends
+      echo "Fixing packages installed status ..."
+      apt-mark manual unattended-upgrades 1>/dev/null 2>/dev/null
+    fi
+  fi
+
+  if is_greater_then_former "4.31.4-a1" ; then
+    #Debian 11 LTS ended on 2026-08-31. The bullseye-security pool is being purged while its
+    #index still advertises every package, and its Release expires on 2026-09-07, after which
+    #apt refuses the suite outright and every "apt update" fails on it. Comment the entry out;
+    #bullseye main and bullseye-updates are unaffected and stay enabled. Debian has not moved
+    #the suite to archive.debian.org yet, so there is nothing to point it at instead.
+    if [ "$QAPDISTR_SCR" = "bullseye" ] ; then
+      for FILEA in "/etc/apt/sources.list" "/etc/apt/sources.list.d/20_debian.list" ; do
+        if [ -f "$FILEA" ] && grep -q "^[[:space:]]*deb.*bullseye-security" "$FILEA" ; then
+          echo "Disabling the discontinued bullseye-security repository in $FILEA ..."
+          sed -i 's@^\([[:space:]]*\)deb\(.*bullseye-security\)@\1##deb\2@' "$FILEA"
+        fi
+      done
+      unset FILEA
+    fi
+  fi
+
+  if is_greater_then_former "4.31.6-a1" ; then
+    #The Debonaire and Darkonair themes moved from QtCurve and the IceWM/Brise window decoration to the Q4OS T03
+    #style and decoration, and no longer depend on or recommend them. Homes those themes were applied to keep using
+    #them until the theme is applied again, so keep them installed: marking as manually installed, prep for removal
+    #from the themes' depends/recommends.
+    for PKGA in tde-style-qtcurve-trinity kde-style-qtcurve-qt5 q4os-twinstyles ; do
+      if [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "$PKGA" )" != "0" ] ; then
+        echo "Fixing packages installed status ($PKGA) ..."
+        apt-mark manual "$PKGA" 1>/dev/null 2>/dev/null
+      fi
+    done
+    unset PKGA
+  fi
+
+  if is_greater_then_former "4.31.15-a1" ; then
+    #q4os-desktop does not depend on the Trinity programs any more. Where the Trinity desktop is not installed they
+    #would turn into automatically removable packages, and unattended-upgrades removes newly unused ones by itself.
+    #Keep them on systems that have them: mark them as manually installed, removing them is then the user's decision.
+    #"install ..." = selected for installation, also while it is only unpacked in the same apt run (an upgrade of
+    #the Trinity desktop together with this package), not just once it is configured
+    if ! dpkg-query -W -f='${Status}\n' q4os-desktop-trinity 2>/dev/null | grep -q "^install " ; then
+      for TPK1 in tdelibs14-trinity tdebase-trinity-bin tdesudo-trinity tde-style-q4oststyle02-trinity twin-trinity network-manager-tde ; do
+        if dpkg-query -W -f='${Status}\n' "$TPK1" 2>/dev/null | grep -q "^install " ; then
+          apt-mark manual "$TPK1"
+        fi
+      done
+    fi
+  fi
+
+  if is_greater_then_former "4.31.20-a1" ; then
+    #UEFI: a firmware that forgets its boot entries (flat CMOS battery, BIOS reset) starts \EFI\BOOT\BOOTX64.EFI, where
+    #the live installer left a lone signed grub: it stops at a grub prompt, or is refused under Secure Boot. See the script.
+    sh /usr/share/apps/q4os_system/bin/efi_fallback_boot.sh
+  fi
+
+  if is_greater_then_former "4.31.22-a1" ; then
+    if [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "unattended-upgrades" )" != "0" ] ; then
+      #the 4.31.1-a1 mark above skipped fresh installs (no former version), so systems installed since then still
+      #have it auto-installed; q4os-desktop drops it from Recommends, and the updater's autoremove would remove it
+      echo "Fixing packages installed status ..."
+      apt-mark manual unattended-upgrades 1>/dev/null 2>/dev/null
+    fi
+  fi
+
+  if is_greater_then_former "4.31.22-a2" ; then
+    #q4os-desktop no longer recommends these firmware packages either; keep them where they are installed,
+    #the updater's autoremove would otherwise remove them without asking
+    echo "Fixing packages installed status ..."
+    for FWPK1 in firmware-cavium firmware-netronome firmware-marvell-prestera ; do
+      if [ "$( dash /usr/share/apps/q4os_system/bin/print_package_version.sh "$FWPK1" )" != "0" ] ; then
+        apt-mark manual "$FWPK1" 1>/dev/null 2>/dev/null
+      fi
+    done
+  fi
+
+  if is_greater_then_former "4.31.22-a9" && [ -f "/etc/sudoers.d/90_sudo_tmp01" ] ; then
+    #the first user's passwordless sudo is for the first login only: remove it where that login is over but the file stayed
+    FUSR1="$( dash /usr/share/apps/q4os_system/bin/get_first_user.sh --name )"
+    if [ -n "$FUSR1" ] && [ -f "/home/$FUSR1/.local/share/q4os/.frstlogq4.stp" ] && [ ! -f "/etc/q4oslivemedia" ] ; then
+      echo "Removing the temporary sudo configuration of the first login ..."
+      rm -f /etc/sudoers.d/90_sudo_tmp01
+    fi
+  fi
+
+  if is_greater_then_former "4.31.22-a9" ; then
+    #Automatic updates: the built-in list named only the main Q4OS suite, so a PC in the automatic mode got no updates
+    #from the other Q4OS repositories, Trinity above all. The installer writes "o=q4os.org" since 2026-12;
+    #this does the same on systems installed before. Only the installer's own line is replaced, as it wrote it.
+    FILEA="/etc/apt/apt.conf.d/51unattended-upgrades-q4ossys"
+    if [ -f "$FILEA" ] && grep -q '^ "o=q4os\.org,n=[a-z0-9-]*-cn";$' "$FILEA" ; then
+      echo "Automatic updates: adding the other Q4OS repositories ..."
+      sed -i 's@^ "o=q4os\.org,n=[a-z0-9-]*-cn";$@ "o=q4os.org";@' "$FILEA"
+    fi
+    #Quark: the line the live media wrote for the Firefox repository never matched, unattended-upgrades reads it as
+    #"o=LP-PPA-mozillateam,a=" (an empty archive name)
+    FILEA="/etc/apt/apt.conf.d/51mozillateamppa"
+    if [ -f "$FILEA" ] && [ "$( cat "$FILEA" )" = 'Unattended-Upgrade::Allowed-Origins:: "LP-PPA-mozillateam:";' ] ; then
+      echo 'Unattended-Upgrade::Origins-Pattern:: "o=LP-PPA-mozillateam";' > "$FILEA"
+    fi
+    unset FILEA
+  fi
+
+  if [ "$QAPDISTR_SCR" = "trixie" ] || [ "$QAPDISTR_SCR" = "forky" ] || [ "$QAPDISTR_SCR" = "resolute" ] ; then
+    #Plasma 6: a picture copied in a browser was lost when the browser was closed, an older text was pasted instead. The
+    #clipboard keeps pictures as it keeps texts; users can change it in its settings. Not for Plasma 5, which holds the
+    #whole history in memory
+    if [ ! -e "/etc/xdg/klipperrc" ] ; then
+      mkdir -p /etc/xdg/
+      printf '[General]\nIgnoreImages=false\n' > /etc/xdg/klipperrc
+      chmod 644 /etc/xdg/klipperrc
+    fi
+  fi
+
+  if [ "$QAPDISTR_SCR" = "noble" ] || [ "$QAPDISTR_SCR" = "resolute" ] ; then
+    #Quark: Kubuntu's list names the snap version of Firefox as the browser, which is not installed, so the browser button
+    #of the taskbar was Firefox or Konqueror by chance. A user's own choice comes first
+    FILEA="/etc/xdg/kde-mimeapps.list"
+    if [ -f "$FILEA" ] && ! grep -q '^x-scheme-handler/http=' "$FILEA" ; then
+      for MTYPE in text/html x-scheme-handler/http x-scheme-handler/https ; do
+        echo "$MTYPE=firefox.desktop;" >> "$FILEA"
+      done
+      unset MTYPE
+    fi
+    unset FILEA
+  fi
+
+  if is_greater_then_former "4.31.22-a10" ; then
+    #the French start menu entry of the Control panel; the file comes from the install media, no package owns it
+    CPNL1="/usr/share/applications/q4os-controlpanel.desktop"
+    [ -f "$CPNL1" ] && sed -i 's/^Name\[fr\]=Centre de configuration de KDE$/Name[fr]=Panneau de configuration/' "$CPNL1"
+  fi
+
+  set -e
+  echo "[FX] Fixes end."
+#--------------- fixes end --------------------------------------
+
+#         # trigger an update notification, which recommends to reboot
+#         echo "Trigerring reboot notification ..."
+#         [ -x /usr/share/update-notifier/notify-reboot-required ] && \
+#             /usr/share/update-notifier/notify-reboot-required || true
+#
+#         watch_apt_reboot_required &
+
+    ;;
+
+    abort-upgrade|abort-remove|abort-deconfigure)
+
+    ;;
+
+    *)
+        echo "postinst called with unknown argument \`$1'" >&2
+        exit 1
+    ;;
+esac
+
+# dh_installdeb will replace this with shell code automatically
+# generated by other debhelper scripts.
+
+#DEBHELPER#
+
+exit 0

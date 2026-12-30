@@ -1,0 +1,21 @@
+#!/bin/sh
+
+if [ ! -x "/usr/bin/flatpak" ] ; then
+  exit "1"
+fi
+
+/usr/bin/flatpak --assumeyes --verbose --system install "$@"
+RTVAL="$?"
+
+#flatpak adds the gtk theme of the user who runs it, here root's; without the desktop user's one Discover offers it later
+#as an odd big update
+if [ "$RTVAL" = "0" ] && [ "$1" != "--help" ] && [ -n "$SUDO_USER" ] ; then
+  GTKTHM="$( sudo -n -H -u "$SUDO_USER" gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null | tr -d "'" )"
+  case "$GTKTHM" in
+    ""|"Adwaita"|*[!A-Za-z0-9_-]*) ;; #part of every runtime, or nothing usable
+    *) /usr/bin/flatpak info --system "org.gtk.Gtk3theme.$GTKTHM" >/dev/null 2>&1 \
+         || /usr/bin/flatpak --assumeyes --system install flathub "org.gtk.Gtk3theme.$GTKTHM" 2>/dev/null ;; #not every theme is there
+  esac
+fi
+
+exit "$RTVAL"

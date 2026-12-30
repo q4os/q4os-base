@@ -1,0 +1,11 @@
+#system-wide defaults of Q4OS; Ark writes the user's own choices into the user's arkrc
+
+#file manager, right-click > Compress: ZIP is the first offer, not .tar.xz
+[ArkPlugin]
+LastExtension=.zip
+LastMimeType=application/x-zip
+
+#a new archive is made without the question for a password (its window has no way on but Cancel);
+#to get it back: Ark > Settings > Configure Ark > Addition > Ask for password when create archive
+[generic]
+askCreatePassword=false

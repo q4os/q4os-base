@@ -1,0 +1,5 @@
+# Q4OS: udisks2 (Plasma's Dolphin, disk applet) mounts NTFS with ntfs-3g, and with the kernel's ntfs3 only where
+# ntfs-3g is not installed. ntfs3 refuses a Windows partition after a normal Windows shutdown (Fast Startup) and any
+# drive that was not ejected in Windows; ntfs-3g opens them, a hibernated Windows read-only.
+# To undo it: an empty file /etc/udev/rules.d/85-q4os-ntfs.rules
+SUBSYSTEM=="block", ENV{ID_FS_TYPE}=="ntfs", ENV{UDISKS_MOUNT_OPTIONS_NTFS_DRIVERS}="ntfs,ntfs3"

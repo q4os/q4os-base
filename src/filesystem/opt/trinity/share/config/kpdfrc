@@ -1,0 +1,4 @@
+#size of the window at the first start (without it the window is tiny), later KPDF keeps the last size
+[MainWindow]
+Width=800
+Height=520

@@ -1,0 +1,7 @@
+[Desktop Entry]
+#video/webm is the name the players (SMPlayer, mpv) claim; without this entry Trinity showed an unknown file
+MimeType=video/webm
+Icon=video-x-generic
+Patterns=*.webm;*.WEBM;
+Comment=WebM Video
+Type=MimeType

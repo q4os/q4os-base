@@ -1,0 +1,7 @@
+[Desktop Entry]
+#the name the players (SMPlayer, mpv) use in their MimeType lines; freedesktop.org has audio/x-opus+ogg
+MimeType=audio/opus
+Icon=audio-x-generic
+Patterns=*.opus;*.OPUS;
+Comment=Opus Audio
+Type=MimeType

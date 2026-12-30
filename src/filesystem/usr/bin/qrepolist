@@ -1,0 +1,4 @@
+#!/bin/sh
+
+/usr/lib/q4os/qrepolist.exu "$@"
+exit "$?"

@@ -1,0 +1,7 @@
+#!/bin/sh
+#Plasma: install the packages of a new language, "addlanguage" in a terminal; Trinity has its own in /opt/trinity/bin
+
+if [ "$QDSK_SESSION" = "trinity" ] && [ -x "/opt/trinity/bin/addlanguage" ] ; then
+  exec /opt/trinity/bin/addlanguage "$@"
+fi
+exec dash /usr/share/apps/q4os_system/bin/addlanguage_plasma.sh "$@"

@@ -1,0 +1,6 @@
+# Q4OS: copying to a USB stick. The kernel takes hundreds of MB of a big file into memory at once, so the progress
+# bar shows 97 % or 100 % while most of the file is not on the stick yet, and a stick pulled out then holds a broken
+# file. Keep at most 64 MB waiting for a removable USB disk, the bar then shows the truth.
+# Kernels older than 6.2 have no such limit, nothing changes there.
+# To undo it: an empty file /etc/udev/rules.d/85-q4os-usbstick.rules
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_BUS}=="usb", ATTR{removable}=="1", TEST=="bdi/max_bytes", ATTR{bdi/max_bytes}="67108864", ATTR{bdi/strict_limit}="1"

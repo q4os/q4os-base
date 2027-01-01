@@ -1,8 +1,12 @@
 #!/bin/sh
-#helper to properly open firefox downloads folder in tde
+#D-Bus service org.freedesktop.FileManager1: "show in folder" of Firefox, Evince, Flatpak and other programs
+#started by D-Bus, which knows the desktop from XDG_CURRENT_DESKTOP (90_dbus_update-activation-env.sh)
 
-if [ "$QDSK_SESSION" != "trinity" ] && [ -f "/usr/bin/dolphin" ] ; then
-  /usr/bin/dolphin --daemon
-else
-  exit 1
+if [ "$QDSK_SESSION" = "trinity" ] || [ "$XDG_CURRENT_DESKTOP" = "Trinity" ] ; then
+  if [ -x "/opt/trinity/bin/konqueror" ] && [ -x "/usr/bin/python3" ] ; then
+    exec /usr/bin/python3 /usr/local/lib/qdflman_tde
+  fi
+elif [ -f "/usr/bin/dolphin" ] ; then
+  exec /usr/bin/dolphin --daemon
 fi
+exit 1

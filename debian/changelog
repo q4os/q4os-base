@@ -4,6 +4,9 @@ q4os-base (4.31.22-a12) UNRELEASED; urgency=medium
     kpersonalizer are part of this package
   * Trinity: an account that lost its default web browser when a look was
     applied at the first login gets it back at the next login
+  * Trinity: "Open containing folder" / "Show in folder" of Firefox, Evince,
+    Flatpak and other programs opens Konqueror with the file selected
+    (D-Bus service org.freedesktop.FileManager1, started on demand)
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 30 Dec 2026 14:00:00 +0100
 

@@ -1,0 +1,116 @@
+#!/usr/bin/python3
+# org.freedesktop.FileManager1 for the Trinity desktop, started by run_qdflman on demand.
+# ShowItems selects the file in Konqueror, ShowFolders opens the folder, ShowItemProperties
+# opens the properties window. Ends by itself when nobody asked for a minute.
+
+import os
+import subprocess
+import sys
+
+try:
+    import gi
+    gi.require_version("Gio", "2.0")
+    from gi.repository import Gio, GLib
+except (ImportError, ValueError):
+    sys.exit(1)
+
+TDEBIN = "/opt/trinity/bin"
+NAME = "org.freedesktop.FileManager1"
+PATH = "/org/freedesktop/FileManager1"
+IDLE_SECONDS = 60
+MAX_WINDOWS = 8
+
+XML = """<node>
+ <interface name='org.freedesktop.FileManager1'>
+  <method name='ShowFolders'>
+   <arg type='as' name='URIs' direction='in'/><arg type='s' name='StartupId' direction='in'/>
+  </method>
+  <method name='ShowItems'>
+   <arg type='as' name='URIs' direction='in'/><arg type='s' name='StartupId' direction='in'/>
+  </method>
+  <method name='ShowItemProperties'>
+   <arg type='as' name='URIs' direction='in'/><arg type='s' name='StartupId' direction='in'/>
+  </method>
+ </interface>
+</node>"""
+
+
+def target(uri):
+    """local path of a file: URI, anything else as it came"""
+    path = Gio.File.new_for_uri(uri).get_path() if "://" in uri or uri.startswith("file:") else None
+    return path or uri
+
+
+def run(args):
+    try:
+        subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+    except OSError:
+        pass
+
+
+def show_items(uris):
+    seen = []
+    for uri in uris:
+        item = target(uri)
+        folder = os.path.dirname(item.rstrip("/"))
+        if folder in seen:
+            continue          # one window per folder
+        seen.append(folder)
+        run([TDEBIN + "/konqueror", "--select", item])
+
+
+def show_folders(uris):
+    for uri in uris:
+        run([TDEBIN + "/kfmclient", "openURL", target(uri), "inode/directory"])
+
+
+def show_properties(uris):
+    for uri in uris:
+        run([TDEBIN + "/kfmclient", "openProperties", target(uri)])
+
+
+class Service:
+    def __init__(self):
+        self.loop = GLib.MainLoop()
+        self.idle = 0
+        self.owner = Gio.bus_own_name(Gio.BusType.SESSION, NAME, Gio.BusNameOwnerFlags.NONE,
+                                      self.on_bus, None, self.on_lost)
+        self.rearm()
+
+    def rearm(self):
+        if self.idle:
+            GLib.source_remove(self.idle)
+        self.idle = GLib.timeout_add_seconds(IDLE_SECONDS, self.on_idle)
+
+    def on_idle(self):
+        self.idle = 0
+        Gio.bus_unown_name(self.owner)
+        self.loop.quit()
+        return False
+
+    def on_lost(self, connection, name):
+        self.loop.quit()
+
+    def on_bus(self, connection, name):
+        info = Gio.DBusNodeInfo.new_for_xml(XML)
+        connection.register_object(PATH, info.interfaces[0], self.on_call, None, None)
+
+    def on_call(self, connection, sender, path, interface, method, params, invocation):
+        self.rearm()
+        # an entry that starts with "-" would be read as an option by the programs started
+        uris = [u for u in params.unpack()[0] if u and not u.startswith("-")][:MAX_WINDOWS]
+        if method == "ShowItems":
+            show_items(uris)
+        elif method == "ShowFolders":
+            show_folders(uris)
+        elif method == "ShowItemProperties":
+            show_properties(uris)
+        invocation.return_value(None)
+
+
+if __name__ == "__main__":
+    # children are not waited for
+    import signal
+    signal.signal(signal.SIGCHLD, signal.SIG_IGN)
+    Service().loop.run()

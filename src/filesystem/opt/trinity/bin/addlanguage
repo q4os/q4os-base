@@ -3,6 +3,7 @@
 #Control panel > Language: choose the language of the desktop and set it
 #- generate the locale and make it the system one
 #- download and install the Trinity language pack
+#- install the language packages of the applications that are here
 #- set the language for this user, it is active from the next login
 
 . gettext.sh
@@ -54,7 +55,9 @@ if [ "$( print_syslang )" != "$LOCC" ] || ! is_locale_generated "$LOCC" ; then
   fi
 fi
 
-if [ -n "$TDEC" ] && [ "$( dash $QBIN/print_package_version.sh "tde-i18n-$TDEC-trinity" )" = "0" ] ; then
+#the language packages of the installed applications (LibreOffice, Thunderbird, Firefox, spell checker) that are missing
+APPPCKS="$( dash $QBIN/dowqi18.sh --print-apppcks "$LOCC" )"
+if [ -n "$TDEC" ] && { [ "$( dash $QBIN/print_package_version.sh "tde-i18n-$TDEC-trinity" )" = "0" ] || [ -n "$APPPCKS" ] ; } ; then
   DCOPREF="$( kdialog --icon "message" --title "$(eval_gettext "Language")" --caption "setup" --progressbar "$(eval_gettext "Downloading language pack, please wait ...")" )"
   dcop $DCOPREF setProgress 10
   dash $QBIN/dowqi18.sh --aptupdate

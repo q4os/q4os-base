@@ -44,6 +44,7 @@ print_help ()
   echo " --install"
   echo " --aptupdate"
   echo " --install2 [arg1] [arg2]"
+  echo " --print-apppcks arg1"
   echo
   echo "need parameter, exiting ..."
   echo
@@ -223,6 +224,39 @@ select_language_gui ()
   return 0
 }
 
+#the language packages of the applications that are installed - spell checker, LibreOffice, Thunderbird, Firefox -
+#for the locale $1, named as in the profiles (the list of addlanguage_plasma.sh); prints those that exist for the
+#language and are not installed yet
+print_app_langpcks ()
+{
+  local LPCKS PCK1 PVERS="/usr/share/apps/q4os_system/bin/print_package_version.sh"
+  [ -n "$1" ] || return 1
+  command -v subst_lcode3.exu > /dev/null 2>&1 || return 1
+  [ -n "$( dpkg-query -W -f='${Status}\n' 'hunspell-*' 2> /dev/null | grep '^install ok installed' )" ] && LPCKS="$LPCKS hunspell-##subst_lcode##"
+  [ "$( dash $PVERS "libreoffice-common" )" != "0" ] && LPCKS="$LPCKS libreoffice-l10n-##subst_lcode##"
+  [ -n "$( dpkg-query -W -f='${Status}\n' 'libreoffice-help-*' 2> /dev/null | grep '^install ok installed' )" ] && LPCKS="$LPCKS libreoffice-help-##subst_lcode##"
+  case "$QAPTDISTR_A" in
+    jammy|noble|resolute)
+      #Ubuntu's names, and its translations of the system, which are a package there
+      LPCKS="$LPCKS language-pack-##subst_lcode##"
+      [ "$( dash $PVERS "thunderbird" )" != "0" ] && LPCKS="$LPCKS thunderbird-locale-##subst_lcode##"
+      [ "$( dash $PVERS "firefox" )" != "0" ] && LPCKS="$LPCKS firefox-locale-##subst_lcode##"
+      ;;
+    *)
+      [ "$( dash $PVERS "thunderbird" )" != "0" ] && LPCKS="$LPCKS thunderbird-l10n-##subst_lcode##"
+      [ "$( dash $PVERS "firefox-esr" )" != "0" ] && LPCKS="$LPCKS firefox-esr-l10n-##subst_lcode##"
+      [ "$( dash $PVERS "firefox" )" != "0" ] && LPCKS="$LPCKS firefox-l10n-##subst_lcode##"
+      ;;
+  esac
+  [ -n "$LPCKS" ] || return 0
+  for PCK1 in $( LANG="$1" LANGUAGE="" LC_ALL="" IAPPS_DEB="$LPCKS" subst_lcode3.exu | sed -n 's/^sbsttapps1: //p' ) ; do
+    [ -n "${PCK1##*#*}" ] || continue
+    [ "$( dash $PVERS "$PCK1" )" != "0" ] && continue
+    echo "$PCK1"
+  done
+  return 0
+}
+
 # --------------------
 # --- script start ---
 # --------------------
@@ -306,9 +340,20 @@ if [ "$1" = "--install2" ] ; then
   fi
   echo "Installing packages .."
   sudo -n /usr/lib/q4os/qapt-get --assume-yes install $PCK_TOINST
+  #the applications' own language packages, in a run of their own: the desktop's language must not depend on them
+  PCK_APPS="$( print_app_langpcks "$3" | tr '\n' ' ' )"
+  if [ -n "$PCK_APPS" ] ; then
+    echo "Application language packages to install: $PCK_APPS"
+    sudo -n /usr/lib/q4os/qapt-get --assume-yes install $PCK_APPS
+  fi
   echo " .. done."
   echo
   exit 0
+fi
+
+if [ "$1" = "--print-apppcks" ] ; then
+  print_app_langpcks "$2"
+  exit "$?"
 fi
 
 if [ ! -f "$LOCALES_FL" ] ; then

@@ -7,6 +7,9 @@ q4os-base (4.31.22-a12) UNRELEASED; urgency=medium
   * Trinity: "Open containing folder" / "Show in folder" of Firefox, Evince,
     Flatpak and other programs opens Konqueror with the file selected
     (D-Bus service org.freedesktop.FileManager1, started on demand)
+  * Trinity, Control Panel > Language: the language packages of LibreOffice,
+    Thunderbird, Firefox and the spell checker are installed with the
+    language of the desktop; on Quarkos the system's language pack too
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 30 Dec 2026 14:00:00 +0100
 

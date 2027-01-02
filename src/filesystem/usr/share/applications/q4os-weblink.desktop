@@ -1,0 +1,30 @@
+[Desktop Entry]
+#opens web links saved in Windows (.url files) in the default web browser; no entry of its own in the menus
+Type=Application
+Version=1.0
+Name=Web Browser
+Name[cs]=Webový prohlížeč
+Name[de]=Webbrowser
+Name[es]=Navegador web
+Name[es_AR]=Navegador web
+Name[fr]=Navigateur web
+Name[he]=דפדפן אינטרנט
+Name[hu]=Webböngésző
+Name[id]=Peramban Web
+Name[it]=Browser Web
+Name[ja]=ウェブブラウザー
+Name[nl]=Webbrowser
+Name[pl]=Przeglądarka internetowa
+Name[pt]=Navegador de Internet
+Name[pt_BR]=Navegador da Internet
+Name[ru]=Веб-браузер
+Name[sv]=Webbläsare
+Name[tr]=Web Tarayıcısı
+Name[uk]=Веббраузер
+Name[zh_CN]=网页浏览器
+Icon=internet-web-browser
+Exec=dash /usr/share/apps/q4os_system/bin/open_weblink.sh %f
+Terminal=false
+MimeType=application/x-mswinurl;text/x-mswinurl;
+StartupNotify=false
+NoDisplay=true

@@ -12,6 +12,9 @@ q4os-base (4.31.22-a12) UNRELEASED; urgency=medium
     language of the desktop; on Quarkos the system's language pack too
   * Trinity: KDE programs started in the Trinity session know the installed
     applications, "Open with" is no longer empty
+  * Web links saved in Windows (.url files: favourites, a page dragged to
+    the desktop) open in the default web browser, on both desktops. Only web
+    addresses (http, https, ftp) are opened.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 30 Dec 2026 14:00:00 +0100
 

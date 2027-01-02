@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- The password question of "ctrl-autologin" started through pkexec: the window names the matter in the language of
+     the user instead of the stock sentence, which is English only and shows the path of the program. It does not
+     say "your password": for a user without rights the password of an administrator is asked, and the window names
+     that account itself. The rights asked for are the same as without this file. -->
+<policyconfig>
+  <vendor>Q4OS</vendor>
+  <vendor_url>https://www.q4os.org/</vendor_url>
+  <action id="org.q4os.ctrl-autologin">
+    <description>Automatic login</description>
+    <description xml:lang="cs">Automatické přihlášení</description>
+    <description xml:lang="de">Automatische Anmeldung</description>
+    <description xml:lang="es">Inicio de sesión automático</description>
+    <description xml:lang="es_AR">Inicio de sesión automático</description>
+    <description xml:lang="fr">Ouverture automatique de session</description>
+    <description xml:lang="he">כניסה אוטומטית</description>
+    <description xml:lang="hu">Automatikus bejelentkezés</description>
+    <description xml:lang="id">Login otomatis</description>
+    <description xml:lang="it">Login automatico</description>
+    <description xml:lang="ja">自動ログイン</description>
+    <description xml:lang="nl">Automatisch aanmelden</description>
+    <description xml:lang="pl">Automatyczne logowanie</description>
+    <description xml:lang="pt">Início de sessão automático</description>
+    <description xml:lang="pt_BR">Início de sessão automático</description>
+    <description xml:lang="ru">Автоматический вход</description>
+    <description xml:lang="sv">Automatisk inloggning</description>
+    <description xml:lang="tr">Otomatik oturum açma</description>
+    <description xml:lang="uk">Автоматичний вхід</description>
+    <description xml:lang="zh_CN">自动登录</description>
+    <message>Automatic login</message>
+    <message xml:lang="cs">Automatické přihlášení</message>
+    <message xml:lang="de">Automatische Anmeldung</message>
+    <message xml:lang="es">Inicio de sesión automático</message>
+    <message xml:lang="es_AR">Inicio de sesión automático</message>
+    <message xml:lang="fr">Ouverture automatique de session</message>
+    <message xml:lang="he">כניסה אוטומטית</message>
+    <message xml:lang="hu">Automatikus bejelentkezés</message>
+    <message xml:lang="id">Login otomatis</message>
+    <message xml:lang="it">Login automatico</message>
+    <message xml:lang="ja">自動ログイン</message>
+    <message xml:lang="nl">Automatisch aanmelden</message>
+    <message xml:lang="pl">Automatyczne logowanie</message>
+    <message xml:lang="pt">Início de sessão automático</message>
+    <message xml:lang="pt_BR">Início de sessão automático</message>
+    <message xml:lang="ru">Автоматический вход</message>
+    <message xml:lang="sv">Automatisk inloggning</message>
+    <message xml:lang="tr">Otomatik oturum açma</message>
+    <message xml:lang="uk">Автоматичний вхід</message>
+    <message xml:lang="zh_CN">自动登录</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/ctrl-autologin</annotate>
+  </action>
+</policyconfig>

@@ -15,6 +15,9 @@ q4os-base (4.31.22-a12) UNRELEASED; urgency=medium
   * Web links saved in Windows (.url files: favourites, a page dragged to
     the desktop) open in the default web browser, on both desktops. Only web
     addresses (http, https, ftp) are opened.
+  * Plasma: the password window of Set Autologin names the matter ("Automatic
+    login") in the language of the user. It showed an English sentence with
+    the path of a program in every language.
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 30 Dec 2026 14:00:00 +0100
 

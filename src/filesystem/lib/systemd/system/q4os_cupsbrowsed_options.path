@@ -1,0 +1,8 @@
+[Unit]
+Description=Q4OS watch of the stored options of network printers
+
+[Path]
+PathChanged=/var/cache/cups
+
+[Install]
+WantedBy=multi-user.target

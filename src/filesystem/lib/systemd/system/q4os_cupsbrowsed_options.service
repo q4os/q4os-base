@@ -1,0 +1,7 @@
+[Unit]
+Description=Q4OS correction of the stored options of network printers
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /usr/share/apps/q4os_system/bin/cups_browsed_options.sh

@@ -1,0 +1,9 @@
+[Unit]
+Description=Q4OS removal of the lock file of the CUPS notifiers
+#several notifiers start at once; the limit ends it when the file can not be removed
+StartLimitIntervalSec=10
+StartLimitBurst=60
+
+[Service]
+Type=oneshot
+ExecStart=/bin/rm -f /var/spool/cups/tmp/cups-dbus-notifier-lockfile

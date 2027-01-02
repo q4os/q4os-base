@@ -1,0 +1,11 @@
+#CUPS starts one D-Bus notifier for each subscription, but all share one lock file and only the holder may send.
+#If that one serves a program that wants a few events only, cups-browsed hears nothing and a page for a network
+#printer waits for ever. The file matters only while a notifier starts: remove it as soon as it appears, so the
+#next one gets a lock too. CUPS 2.4.21 and later have no lock: https://github.com/OpenPrinting/cups/issues/1824
+#Seen on Ubuntu 26.04 only. Can go when that one has the correction.
+[Unit]
+Description=Q4OS watch of the lock file of the CUPS notifiers
+ConditionOSRelease=VERSION_CODENAME=resolute
+
+[Path]
+PathExists=/var/spool/cups/tmp/cups-dbus-notifier-lockfile

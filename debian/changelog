@@ -30,6 +30,8 @@ q4os-base (4.31.22-a12) UNRELEASED; urgency=medium
     no longer lost after a restart of the PC or after the printer was
     switched off and on. cups-browsed stored the print quality as a word
     where CUPS expects a number, and the printer refused the pages.
+  * Network printers: a page no longer waits for ever after the daily
+    restart of CUPS or a restart of the PC (Quarkos 26.04, Plasma)
 
  -- Q4OS Team <q4os@q4os.org>  Wed, 30 Dec 2026 14:00:00 +0100
 

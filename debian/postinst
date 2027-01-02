@@ -57,6 +57,11 @@ case "$1" in
         echo "Distro: [$QAPDISTR_SCR]"
         echo "First user: [$FUSRNAME]"
 
+        #the units of this package are in effect without a restart of the PC
+        if [ -d "/run/systemd/system" ] ; then
+         ( systemctl daemon-reload > /dev/null 2>&1 ) && true
+        fi
+
 #--------------- fixes --------------------------------------
   echo "[FX] Fixes start."
   set +e #do not exit this script on error
